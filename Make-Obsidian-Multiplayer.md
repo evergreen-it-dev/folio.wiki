@@ -2,7 +2,7 @@
 
 **Keep Obsidian on your own machine, and let the team work in the same vault in the browser.** Git is the meeting point: Folio shows the vault from a Git repository, edits happen live inside Folio, and your local Obsidian syncs through Git. No Obsidian Sync seat per colleague, and colleagues need neither Obsidian nor a Git account.
 
-How Folio and Obsidian compare: [Folio vs. Obsidian](https://foliowiki.online/compare/obsidian/?utm_source=github&utm_medium=wiki). Comparison and prices: [Folio vs. Obsidian](https://foliowiki.online/compare/obsidian/?utm_source=github&utm_medium=wiki).
+Full walkthrough with screenshots: [Make Obsidian multiplayer with Folio](https://foliowiki.online/guides/obsidian-multiplayer/?utm_source=github&utm_medium=wiki) · How Folio and Obsidian compare: [Folio vs. Obsidian](https://foliowiki.online/compare/obsidian/?utm_source=github&utm_medium=wiki). Comparison and prices: [Folio vs. Obsidian](https://foliowiki.online/compare/obsidian/?utm_source=github&utm_medium=wiki).
 
 ## 1. Git setup
 

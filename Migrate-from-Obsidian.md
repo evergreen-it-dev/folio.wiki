@@ -48,4 +48,4 @@ Also: backlinks with the line each link sits on, lists of unresolved links and o
 
 ## See also
 
-[Folio vs. Obsidian](https://foliowiki.online/compare/obsidian/?utm_source=github&utm_medium=wiki) · [Blog: open a vault as a team wiki](https://foliowiki.online/blog/obsidian-vault-team-wiki/?utm_source=github&utm_medium=wiki) · [LIMITATIONS.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/LIMITATIONS.md#content)
+[Folio vs. Obsidian](https://foliowiki.online/compare/obsidian/?utm_source=github&utm_medium=wiki) · [Guide: Make Obsidian multiplayer](https://foliowiki.online/guides/obsidian-multiplayer/?utm_source=github&utm_medium=wiki) · [Blog: open a vault as a team wiki](https://foliowiki.online/blog/obsidian-vault-team-wiki/?utm_source=github&utm_medium=wiki) · [LIMITATIONS.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/LIMITATIONS.md#content)
