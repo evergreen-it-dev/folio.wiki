@@ -4,6 +4,8 @@
 
 ![An interactive artifact: a sales dashboard with region filters, cards and a chart, as a page of the wiki](https://raw.githubusercontent.com/evergreen-it-dev/folio/main/docs/images/artifacts.png)
 
+Watch it in 93 seconds: [Publish Claude artifacts into your team wiki](https://youtu.be/F4pZzJLTf-U).
+
 Filters, tabs, charts and forms work on the page. Folio shows the finished page; it does not build React or TSX itself, so the agent sends HTML that already runs.
 
 ## Publish from Claude, Claude Code or Cursor
@@ -119,3 +121,5 @@ The complete list: [LIMITATIONS.md](https://github.com/evergreen-it-dev/folio/bl
 ## See also
 
 [Connect AI Agents](Connect-AI-Agents) · [Set Up Folio AI](Set-Up-Folio-AI) · [Sharing and Permissions](Sharing-and-Permissions) · [README section](https://github.com/evergreen-it-dev/folio#artifacts-publish-claude-artifacts-and-cursor-canvases) · [MCP.md: publish_artifact](https://github.com/evergreen-it-dev/folio/blob/main/docs/MCP.md#publish_artifact) · [FEATURES.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/FEATURES.md)
+
+[Blog: Publish a Claude artifact to your team wiki](https://foliowiki.online/blog/publish-claude-artifacts-to-a-wiki/?utm_source=github&utm_medium=wiki) · [Video](https://youtu.be/F4pZzJLTf-U)
