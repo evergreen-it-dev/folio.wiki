@@ -38,6 +38,7 @@
 | A new space from a plain repository wrote ids into every file | A space over a whole repository without `.obsidian/` writes ids; tick **Light footprint** or set a root path ([Docs as Code](Docs-as-Code)) |
 | Confluence import: "token invalid" or "not found" | Check the token's rights and the link; Confluence reports a missing page and missing access identically ([Migrate from Confluence](Migrate-from-Confluence)) |
 | An MCP client cannot connect | Check `PUBLIC_URL`, HTTPS for OAuth clients, the token scope, and that a header client sends `Authorization: Bearer folio_pat_...` ([Connect AI Agents](Connect-AI-Agents)) |
+| An artifact page is blank, or says "works partially" | It loads something from a host that is not on the CDN list, or calls Claude or your own API, which an artifact cannot do. Ask the agent to inline the data and use only the allowed CDNs ([Artifacts](Artifacts)) |
 | Start from scratch | `docker compose down --volumes` deletes every page and account |
 
 The complete list of limits: [LIMITATIONS.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/LIMITATIONS.md).

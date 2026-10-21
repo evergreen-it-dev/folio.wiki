@@ -24,11 +24,12 @@ Runs live on the server: close the browser and the work continues; come back and
 
 ## 3. What it can build
 
-Pages (Markdown), data tables (rows, columns, views), whiteboards, forms with the table their answers go to, and Obsidian bases. Since 0.4 it has skills for forms and for the syntax of bases. Example requests:
+Pages (Markdown), data tables (rows, columns, views), whiteboards, forms with the table their answers go to, Obsidian bases and, in Agent mode, interactive [artifacts](Artifacts) (a dashboard or a calculator). Since 0.4 it has skills for forms and for the syntax of bases. Example requests:
 
 - "Add an initiative to the roadmap table and tell me which ones are urgent."
 - "Make a form for the week-one check and put the answers in a table."
 - "Draw the release process as a board."
+- "Build a small calculator for support-ticket cost and publish it here."
 
 Every change is a Git commit under your name and can be reverted from the page history.
 

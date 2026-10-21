@@ -1,6 +1,6 @@
 # Folio Wiki
 
-**Folio is a team wiki whose source of truth is a Git repository.** People write in the browser, together, in real time. AI agents read and write the same pages. Documents, data tables, whiteboards, forms and files live in one tree, and every page is a plain file you can open in any editor. Folio is open source (MIT) and self-hosted: one `docker compose up -d` starts it.
+**Folio is a team wiki whose source of truth is a Git repository.** People write in the browser, together, in real time. AI agents read and write the same pages. Documents, data tables, whiteboards, forms, interactive artifacts from your AI agents and files live in one tree, and every page is a plain file you can open in any editor. Folio is open source (MIT) and self-hosted: one `docker compose up -d` starts it.
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
@@ -31,6 +31,7 @@ Not a fit if you need SSO or user groups today, a hosted cloud service, or serve
 
 **Use**
 - [Boards](Boards), [Data Tables and Forms](Data-Tables-and-Forms)
+- [Artifacts](Artifacts): publish Claude artifacts and Cursor canvases as interactive pages.
 - [Properties, Tags, Search and Bases](Properties-Tags-Search-and-Bases), [Graph](Graph)
 - [Publish a Public Website](Publish-a-Public-Website)
 

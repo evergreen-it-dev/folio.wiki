@@ -13,6 +13,7 @@
 **Use**
 - [Boards](Boards)
 - [Data Tables and Forms](Data-Tables-and-Forms)
+- [Artifacts](Artifacts)
 - [Properties, Tags, Search and Bases](Properties-Tags-Search-and-Bases)
 - [Graph](Graph)
 - [Publish a Public Website](Publish-a-Public-Website)

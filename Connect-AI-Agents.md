@@ -1,6 +1,6 @@
 # Connect AI Agents (MCP)
 
-**Folio is a remote MCP server with 40 tools at `/mcp`.** Any MCP client reads and writes your wiki with the rights of the person who connected, and nothing more. Writes land in Git under that person's name.
+**Folio is a remote MCP server with 41 tools at `/mcp`.** Any MCP client reads and writes your wiki with the rights of the person who connected, and nothing more. Writes land in Git under that person's name.
 
 ## Pick the sign-in
 
@@ -33,7 +33,7 @@ Keep tokens in environment variables, never in a repository.
 
 Ready-made config files, rules and a Claude Code plugin are in the repository's [integrations folder](https://github.com/evergreen-it-dev/folio/tree/main/integrations).
 
-## Tools (40: 20 read-only, 20 write)
+## Tools (41: 20 read-only, 21 write)
 
 | Group | Tools |
 |---|---|
@@ -41,10 +41,13 @@ Ready-made config files, rules and a Claude Code plugin are in the repository's 
 | Page index | `get_page_metadata`, `list_unresolved_links`, `list_orphans`, `get_graph` |
 | Tags, properties, bases | `list_tags`, `list_properties`, `query_base`; write: `rename_tag`, `set_page_properties`, `save_base` |
 | Pages (write) | `create_page`, `update_page` |
+| Artifacts (write) | `publish_artifact` creates an interactive page or replaces one by `id`; read one with `read_page` ([Artifacts](Artifacts)) |
 | Whiteboards (write) | `create_board`, `update_board`, `board_ops`, `convert_canvas_to_board` |
 | Data tables | read: `folio_table_list`, `folio_table_schema`, `folio_table_query`; write: insert, update, delete, add/update/delete column, save/delete view, create |
 | Forms (write) | `create_form`, `update_form` |
 | ChatGPT deep research | `search`, `fetch` |
+
+Publish a dashboard an agent just built: with Folio connected, tell Claude, Claude Code or Cursor "publish this dashboard to Folio, in Reports". It sends one finished HTML page through `publish_artifact`, and the page appears in the tree, interactive ([Artifacts](Artifacts)).
 
 Search uses one grammar everywhere: words, `"phrase"`, `-word`, `tag:`, `in:`, `kind:`, `status:`, `prop:` ([details](Properties-Tags-Search-and-Bases)). Read the table schema before changing a table.
 
@@ -63,4 +66,4 @@ Writes reach the file at once, the Git commit follows about 90 seconds later (`p
 
 ## See also
 
-[All integrations](https://foliowiki.online/integrations/?utm_source=github&utm_medium=wiki) · [MCP.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/MCP.md) · [Video: an agent updates your wiki](https://youtu.be/3ORtBgYlIeY) · [Set Up Folio AI](Set-Up-Folio-AI)
+[All integrations](https://foliowiki.online/integrations/?utm_source=github&utm_medium=wiki) · [MCP.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/MCP.md) · [Video: an agent updates your wiki](https://youtu.be/3ORtBgYlIeY) · [Set Up Folio AI](Set-Up-Folio-AI) · [Artifacts](Artifacts)

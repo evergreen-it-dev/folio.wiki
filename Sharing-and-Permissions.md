@@ -24,7 +24,7 @@ People down the side, spaces across the top, a role in every cell. Change one ce
 
 ## Page access
 
-Any page can be narrower than its space: open to all members, to you only, or to chosen people with view or edit rights. Tree, search, quick switcher, backlinks, graph, bases, export, copy, live editing, MCP and the assistant all filter out pages a person cannot open.
+Any page can be narrower than its space: open to all members, to you only, or to chosen people with view or edit rights. Tree, search, quick switcher, backlinks, graph, bases, artifacts, export, copy, live editing, MCP and the assistant all filter out pages a person cannot open.
 
 **A restriction is not inherited by child pages.** There is no "close the whole subtree" mode, so lock each page that must stay closed. A file in the repository is hidden from a member only while every page linking to it is closed to them.
 

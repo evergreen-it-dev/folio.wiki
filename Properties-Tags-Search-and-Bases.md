@@ -26,7 +26,7 @@ Press `Cmd+K` (quick switcher) or search in a space.
 | `-word`, `-"phrase"` | pages without it |
 | `tag:name` | the tag and its children (`tag:a` also finds `a/b`); several `tag:` must all match |
 | `in:folder/` | pages inside a folder (**`in:`, not `path:`**); several `in:` mean any |
-| `kind:doc` | `doc`, `table`, `board`, `form`, `pdf`, `office`, `canvas`, `base`; `kind:doc,table` means either |
+| `kind:doc` | `doc`, `table`, `board`, `form`, `pdf`, `office`, `canvas`, `base`, `artifact`; `kind:doc,table` means either |
 | `status:draft` | `draft`, `published`, `archived` |
 | `prop:key=value` | front matter value (text, number, `true`/`false`, a list item, a date); `prop:key` means the key exists |
 
