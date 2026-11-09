@@ -21,6 +21,7 @@
 **AI and agents**
 - [Set Up Folio AI](Set-Up-Folio-AI)
 - [Connect AI Agents](Connect-AI-Agents)
+- [Team Skills](Team-Skills)
 - [Set Up Onboarding](Set-Up-Onboarding)
 
 **Admin**

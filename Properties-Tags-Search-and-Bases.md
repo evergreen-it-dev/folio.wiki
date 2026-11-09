@@ -11,6 +11,14 @@ The **properties panel** (collapsed by default) shows a page's front matter keys
 - `id` cannot change. A Folio key with a value Folio would not write itself (such as `status: deprecated`) is shown as a foreign value and never overwritten.
 - Tables and forms keep properties in their front matter; boards and files in a sidecar `.folio/<path>.props.yaml` that follows the page.
 
+### Owner, verified and review date
+
+`owner`, `verified` and `review_by` are stored in Git as ordinary page properties. In the properties section (edit mode) choose the owner, set the date of the next review and press **Mark as verified**; the term is 90 days, or the page's previous period.
+
+- A badge under the title shows **Verified**, **Changed after verification** or **Review overdue**. An overdue page is marked in the tree.
+- Once a day, overdue pages send a reminder to the owner's bell, or to the space admins when there is no owner, at most once a week per page.
+- `read_page` and `fetch` give an agent a `verification` block with the state.
+
 ## Tags
 
 `#tag` in the text and `tags:` in front matter both count; `a/b` nests. The sidebar shows a **tag tree**. Click a tag to see its pages, or **rename** it across the space (body, front matter, and tags on tables, forms, boards and files, only on pages you can edit). `labels:` is read as a synonym of `tags:` and is never moved or removed.

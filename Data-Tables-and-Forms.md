@@ -38,6 +38,10 @@ While you edit a form's definition, a draft is kept in your browser; after a rel
 
 Folio AI in Agent mode, or any [MCP client](Connect-AI-Agents) with a `write` token, can create tables, insert and update rows, add, change and delete columns, save and delete views, and create or update forms with their paired table. Ask the agent to read the table schema first.
 
+## Comments
+
+Comment on a cell of a data table: the thread is attached to the row and column. An @mention in a comment, or a reply in a thread you took part in, shows in the bell for people who can see the page; there is no email. The link in a notification opens the thread and shows the cell. The thread of a deleted row or column stays in the list with a note. Agents comment through `add_comment` (`rowId` and `columnId`).
+
 ## Limits
 
 - Up to **20,000 rows**, 80 columns, 50,000 characters in a cell, 500 options in a list and 50 views per table. A table above the row limit **opens read-only** instead of breaking.

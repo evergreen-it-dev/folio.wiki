@@ -1,6 +1,6 @@
 # Connect AI Agents (MCP)
 
-**Folio is a remote MCP server with 41 tools at `/mcp`.** Any MCP client reads and writes your wiki with the rights of the person who connected, and nothing more. Writes land in Git under that person's name.
+**Folio is a remote MCP server with 51 tools at `/mcp`.** Any MCP client reads and writes your wiki with the rights of the person who connected, and nothing more. Writes land in Git under that person's name.
 
 ## Pick the sign-in
 
@@ -33,7 +33,7 @@ Keep tokens in environment variables, never in a repository.
 
 Ready-made config files, rules and a Claude Code plugin are in the repository's [integrations folder](https://github.com/evergreen-it-dev/folio/tree/main/integrations).
 
-## Tools (41: 20 read-only, 21 write)
+## Tools (51)
 
 | Group | Tools |
 |---|---|
@@ -45,11 +45,22 @@ Ready-made config files, rules and a Claude Code plugin are in the repository's 
 | Whiteboards (write) | `create_board`, `update_board`, `board_ops`, `convert_canvas_to_board` |
 | Data tables | read: `folio_table_list`, `folio_table_schema`, `folio_table_query`; write: insert, update, delete, add/update/delete column, save/delete view, create |
 | Forms (write) | `create_form`, `update_form` |
+| Team skills (read) | `list_skills`, `get_skill` ([Team Skills](Team-Skills)) |
 | ChatGPT deep research | `search`, `fetch` |
 
 Publish a dashboard an agent just built: with Folio connected, tell Claude, Claude Code or Cursor "publish this dashboard to Folio, in Reports". It sends one finished HTML page through `publish_artifact`, and the page appears in the tree, interactive ([Artifacts](Artifacts)).
 
 Search uses one grammar everywhere: words, `"phrase"`, `-word`, `tag:`, `in:`, `kind:`, `status:`, `prop:` ([details](Properties-Tags-Search-and-Bases)). Read the table schema before changing a table.
+
+## Review mode
+
+A space admin can send agent edits to a review queue: space menu, **AI agents**, **Edit at once** (default) or **Send edits for review**. In review mode `update_page`, `create_page` and `PUT /api/pages/:id` with an API token create a proposal, and the page text stays as it is until an editor or admin accepts it in the **On review** list. Only Markdown pages are covered; while the mode is on, the agent tools for boards, tables, forms, bases, properties, tags and artifacts are refused. Comments from agents are posted at once. See [Sharing and Permissions](Sharing-and-Permissions).
+
+`read_page` and `GET /api/pages/:id` return `bodyRevision`. Pass it back as `baseRevision` and a write based on a stale read is refused (`revision_conflict`, HTTP 409). Without it the call replaces the whole page.
+
+## Skills
+
+A page with the tag `skill` and a `description` property is offered to agents through `list_skills`, `get_skill` and as MCP prompts. Only pages the user can see are available, and public sites refuse the calls. See [Team Skills](Team-Skills).
 
 ## Safety
 
@@ -66,4 +77,4 @@ Writes reach the file at once, the Git commit follows about 90 seconds later (`p
 
 ## See also
 
-[All integrations](https://foliowiki.online/integrations/?utm_source=github&utm_medium=wiki) · [MCP.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/MCP.md) · [Video: an agent updates your wiki](https://youtu.be/3ORtBgYlIeY) · [Set Up Folio AI](Set-Up-Folio-AI) · [Artifacts](Artifacts)
+[All integrations](https://foliowiki.online/integrations/?utm_source=github&utm_medium=wiki) · [MCP.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/MCP.md) · [Video: an agent updates your wiki](https://youtu.be/3ORtBgYlIeY) · [Set Up Folio AI](Set-Up-Folio-AI) · [Artifacts](Artifacts) · [Team Skills](Team-Skills)

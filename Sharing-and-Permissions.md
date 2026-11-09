@@ -45,6 +45,10 @@ A form can also take answers without an account: it needs both the public flag a
 
 A token or OAuth grant never has more rights than its owner, and `read` tokens cannot write ([Connect AI Agents](Connect-AI-Agents)). `.agent` is visible to space admins only.
 
+## Review of agent edits
+
+Per space: space menu, **AI agents**, **Edit at once** (the default) or **Send edits for review**. Only a space admin can change it. In review mode, writes from an API token (`update_page`, `create_page`, `PUT /api/pages/:id`) become proposals that an editor or admin accepts in the **On review** list, with line-by-line differences. If the page changed after the proposal, the differences against the current text are shown before it can be accepted. People editing in the browser do not go through the queue, and `git push` is not intercepted ([Connect AI Agents](Connect-AI-Agents)).
+
 ## The public demo
 
 [The demo](https://demo.foliowiki.online/?utm_source=github&utm_medium=wiki) uses one shared login, resets daily and turns off tokens, invitations, share links, Git, import and the assistant. Fixed read-only copies of the [templates](https://foliowiki.online/templates/?utm_source=github&utm_medium=wiki) are shared there by link.

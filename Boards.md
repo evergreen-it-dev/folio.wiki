@@ -29,6 +29,10 @@ A `.canvas` file opens read-only. **Convert to Folio board** (editors, in the ca
 
 Through [MCP](Connect-AI-Agents) or Folio AI an agent can create a board from a compact list of nodes and edges, read a board as a summary, and adjust shapes by id (align, distribute, move, resize, auto-layout). Scenes are validated before anything is written. With a `write` token only; if someone has the board open, the change appears live.
 
+## Comments
+
+Comment on a single element of a board: the thread is attached to that element. An @mention in a comment, or a reply in a thread you took part in, shows in the bell for people who can see the page; there is no email. The link in a notification opens the thread and shows the element. The thread of a deleted element stays in the list with a note. Agents comment through `add_comment` (`elementId`).
+
 ## Limits
 
 - **Reactions are not in Git.** They live in the board's live state (the database snapshot), so they are not in history and do not travel with a clone.
