@@ -18,7 +18,7 @@
 2. **Add the form.** Create the table "Week-one check answers" with the questions as columns and add a form. Test it with a spare account before sending it.
 3. **Write the `.agent` rules.** Add pages such as *How to answer* (short answers, a `Sources:` line with links), *Tone* and *Escalation* (when to send the person to a human). Starter pages are in the repository's [onboarding package](https://github.com/evergreen-it-dev/folio/tree/main/integrations/onboarding).
 4. **Invite the newcomer** as an editor, or a viewer if they only read. The assistant reads only what that person could open.
-5. **Turn on the assistant:** connect a Cursor key, personal or shared ([Set Up Folio AI](Set-Up-Folio-AI)). The newcomer opens the panel in **Ask** mode.
+5. **Turn on the assistant:** connect a key for a provider (Cursor or Claude), personal or shared ([Set Up Folio AI](Set-Up-Folio-AI)). The newcomer opens the panel in **Ask** mode.
 6. **Read the gaps weekly.** As an admin, open **Assistant analytics**, tab **Questions without an answer**: the person's own words, what was missing and the pages the assistant read. Write the missing page; the next person who asks gets the answer with its source.
 
 Space administrators see analytics for the spaces they administer; instance administrators see all. Opening a conversation is written to the audit log and shown to everyone on that conversation.
@@ -35,7 +35,7 @@ An external agent can answer from the same pages with a **read** token of the ne
 
 ## Limits
 
-- Needs a Cursor key; the pages the assistant reads go to Cursor.
+- Needs a key for a provider (see [Folio AI on Claude](Folio-AI-on-Claude)); the pages the assistant reads go to that provider.
 - Search is keyword-based. A miss can mean a missing page or a missed search.
 - Answer links are written by the model; the check is the click.
 - The list holds what was flagged, rated down or caught by the survey; a confident wrong answer nobody rates is not on it.

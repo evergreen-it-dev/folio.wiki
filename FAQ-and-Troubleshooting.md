@@ -12,7 +12,7 @@
 
 **Is there a hosted cloud version?** Not documented. You run the server (Docker, PostgreSQL, Redis, a persistent disk). Serverless hosting cannot run it.
 
-**Which AI provider does the assistant use?** Cursor only, with a personal, space or instance key ([Set Up Folio AI](Set-Up-Folio-AI)). Everything else works without a key.
+**Which AI provider does the assistant use?** Cursor or Claude (an Anthropic API key). Both work with a personal, space or instance key ([Set Up Folio AI](Set-Up-Folio-AI), [Folio AI on Claude](Folio-AI-on-Claude)). Everything else works without a key.
 
 **Which Git hosts work?** Saved tokens exist for GitHub and GitLab; other hosts are not documented. A remote can be connected to a space only if it is **empty**; to start from an existing repository, create the space by cloning it.
 

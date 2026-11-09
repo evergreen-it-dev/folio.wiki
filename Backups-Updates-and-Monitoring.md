@@ -29,7 +29,7 @@ Published-image installs: `docker compose pull && docker compose up -d`, or `./i
 
 - **Migrations run at start and move forward only.** The project ships forward SQL migrations and no downgrade scripts, so going back means restoring the backup.
 - **The first start after some upgrades re-reads every document.** The page index is rebuilt once; the server starts listening first, but a very large space can answer slowly for a few minutes, and tags, links and graph data are incomplete until the scan passes it.
-- New settings are optional; an unset one keeps its default or leaves its feature off. Read the [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md) for the version you jump to (0.4.0 adds migrations 045 to 047; 0.4.4 adds 061, 062 and 063).
+- New settings are optional; an unset one keeps its default or leaves its feature off. Read the [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md) for the version you jump to (0.4.0 adds migrations 045 to 047; 0.4.4 adds 061 to 063, 0.4.5 adds 064).
 
 ## Monitoring
 

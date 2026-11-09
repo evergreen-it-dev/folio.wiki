@@ -36,7 +36,7 @@ Not a fit if you need SSO or user groups today, a hosted cloud service, or serve
 - [Publish a Public Website](Publish-a-Public-Website)
 
 **AI and agents**
-- [Set Up Folio AI](Set-Up-Folio-AI), [Connect AI Agents](Connect-AI-Agents), [Team Skills](Team-Skills), [Set Up Onboarding](Set-Up-Onboarding)
+- [Set Up Folio AI](Set-Up-Folio-AI), [Folio AI on Claude](Folio-AI-on-Claude), [Connect AI Agents](Connect-AI-Agents), [Team Skills](Team-Skills), [Set Up Onboarding](Set-Up-Onboarding)
 
 **Admin**
 - [Sharing and Permissions](Sharing-and-Permissions)

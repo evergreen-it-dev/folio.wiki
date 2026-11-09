@@ -23,7 +23,7 @@ The proxy must keep the original `Host` header and pass WebSocket connections on
 
 ## What visitors get
 
-The page tree, breadcrumbs, search inside the space, documents, data tables (live, read-only), boards as pictures, forms (view only), interactive [artifacts](Artifacts) (a visitor's own state stays in their browser), PDF and Office files, and a layout for phones. **Downloads** as Markdown, PDF or DOCX, and **Ask Folio AI**, are switched on per space. Ask runs in Ask mode only, from the public pages of that one space, on the key of the space, then the instance, then `CURSOR_API_KEY`; whoever owns the key pays. Questions are rate limited per address and per site.
+The page tree, breadcrumbs, search inside the space, documents, data tables (live, read-only), boards as pictures, forms (view only), interactive [artifacts](Artifacts) (a visitor's own state stays in their browser), PDF and Office files, and a layout for phones. **Downloads** as Markdown, PDF or DOCX, and **Ask Folio AI**, are switched on per space. Ask runs in Ask mode only, from the public pages of that one space, on Cursor when it resolves, otherwise a shared Claude key (space, instance or environment); a personal key is never used. Whoever owns the key pays. Questions are rate limited per address and per site.
 
 **Never published:** pages with their own access restrictions, the `.agent` folder and templates.
 
