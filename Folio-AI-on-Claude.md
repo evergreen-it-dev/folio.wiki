@@ -17,9 +17,9 @@ A Claude subscription (a Claude Pro or Max login) cannot be used. Folio needs an
 
 Claude keys work the way Cursor keys do. A run uses the first key that exists, in this order:
 
-1. **Personal key**: each person adds their own in account settings, **AI assistant**.
+1. **Personal key**: each person adds their own in **Settings**, section **Folio AI**.
 2. **Space key**: a space administrator sets it in the space menu, **Folio AI key**.
-3. **Instance key**: an instance administrator sets it on the **Shared key** tab of Assistant analytics, and can turn personal keys off.
+3. **Instance key**: an instance administrator sets it on the **Shared key** tab of Assistant analytics, and can turn personal keys off (**Allow members to use their own personal keys**).
 4. **Environment**: `ANTHROPIC_API_KEY` in the server `.env`.
 
 Keys are stored encrypted with `FOLIO_SECRET` and are not shown again after saving.

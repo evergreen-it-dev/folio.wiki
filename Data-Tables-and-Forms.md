@@ -47,7 +47,7 @@ Comment on a cell of a data table: the thread is attached to the row and column.
 - Up to **20,000 rows**, 80 columns, 50,000 characters in a cell, 500 options in a list and 50 views per table. A table above the row limit **opens read-only** instead of breaking.
 - Tables, forms and uploads need a connection; they do not work offline.
 - A form on a public site is view-only; submitting needs a Folio account or a form share link.
-- A page's access rules are not inherited by child pages, so lock a table that holds answers you must keep private.
+- A table under a restricted page is restricted too; to keep answers private, restrict the table or its parent page.
 - Changing a column's type converts the values and can clear some of them.
 
 ## See also

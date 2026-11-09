@@ -32,7 +32,7 @@ A space follows exactly one branch and Folio pushes straight to it, without pull
 ## Limits
 
 - A space over the **whole repository** (no root path) writes an `id` into every page that lacks one and a small file into the repository root, unless an administrator ticks **Light footprint**.
-- MDX files (`.mdx`) are not pages.
+- MDX files (`.mdx`) are pages and come back from a save byte for byte, but Folio does not run them: components show as labelled boxes.
 - A page's title comes from its first `#` heading, then front matter `title:`, then the file name. Folio adds no heading to a page without one.
 - Pasted images stay in Folio's asset store until the repository option is on; they do not show on GitHub meanwhile.
 - Link rewriting covers `[text](path)` links and images, not HTML tags or reference-style links.

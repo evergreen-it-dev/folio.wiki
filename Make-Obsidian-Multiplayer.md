@@ -68,7 +68,7 @@ Sync is a merge, never a rebase. Edits in different places combine on their own.
 - Between local Obsidian and Folio there is no live co-editing; the two copies meet in Git.
 - Dataview, Templater and plugins do not run in the browser; canvases are view-only.
 - Obsidian markup is read, never written; Folio does not turn links into wikilinks.
-- Saved tokens exist for GitHub and GitLab; other Git hosts are not documented. You run the server; no SSO or groups.
+- Saved tokens exist for GitHub and GitLab; other Git hosts are not documented. You run the server.
 
 ## See also
 

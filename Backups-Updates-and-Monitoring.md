@@ -29,7 +29,7 @@ Published-image installs: `docker compose pull && docker compose up -d`, or `./i
 
 - **Migrations run at start and move forward only.** The project ships forward SQL migrations and no downgrade scripts, so going back means restoring the backup.
 - **The first start after some upgrades re-reads every document.** The page index is rebuilt once; the server starts listening first, but a very large space can answer slowly for a few minutes, and tags, links and graph data are incomplete until the scan passes it.
-- New settings are optional; an unset one keeps its default or leaves its feature off. Read the [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md) for the version you jump to (0.4.0 adds migrations 045 to 047; 0.4.4 adds 061 to 063, 0.4.5 adds 064).
+- New settings are optional; an unset one keeps its default or leaves its feature off. Read the [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md) for the version you jump to (0.4.0 adds migrations 045 to 048; 0.4.4 adds 061 to 063, 0.4.5 adds 064).
 
 ## Monitoring
 
@@ -40,7 +40,7 @@ Published-image installs: `docker compose pull && docker compose up -d`, or `./i
 
 ### Optional error reporting (Sentry), off by default
 
-Set `SENTRY_DSN` to a Sentry project **you own** and Folio reports unhandled errors, 5xx answers and sampled traces, and the user menu gets **Report a problem**. Nothing goes to the Folio authors. Never sent: page content or titles, search words, text typed in forms and editors, request bodies, cookies, `Authorization` headers, query strings; no Session Replay. The user is the internal id only. With no DSN, no library loads and nothing connects. Enable "Prevent Storing of IP Addresses" in Sentry if you do not want a country derived from IPs.
+Set `SENTRY_DSN` to a Sentry project **you own** and Folio reports unhandled errors, 5xx answers and sampled traces, and the user menu gets **Report a problem**. Nothing goes to the Folio authors. Never sent: page content or titles, search words, text typed in forms and editors, request bodies, cookies, `Authorization` headers, query strings. A recording of recent actions with all text, fields and images masked (Session Replay) is sent only on an error, for sampled visits, or when a person attaches it to a report; `SENTRY_REPLAY=0` turns it off. The user is the internal id only. With no DSN, no library loads and nothing connects. Enable "Prevent Storing of IP Addresses" in Sentry if you do not want a country derived from IPs.
 
 ### Optional analytics hook (PostHog), off by default
 

@@ -7,7 +7,7 @@
 1. A space or instance administrator opens the space menu and chooses **Publish as website**.
 2. Set who can read the space to **public**.
 3. Choose the address, whether to allow downloads, and whether visitors may ask Folio AI.
-4. Check the tree: **a page restriction is not inherited by child pages**, so lock every page that must stay closed.
+4. Check the tree: a restricted page is never published, and neither is anything below it.
 
 Moving the space back to `instance` or `private` takes the site down within seconds, and the settings are kept for next time. The decisions (who sees the site, addresses, downloads, Folio AI, indexing, primary address) live in the database, not in Git, and can be changed only from the browser, not with an API token.
 
@@ -25,7 +25,9 @@ The proxy must keep the original `Host` header and pass WebSocket connections on
 
 The page tree, breadcrumbs, search inside the space, documents, data tables (live, read-only), boards as pictures, forms (view only), interactive [artifacts](Artifacts) (a visitor's own state stays in their browser), PDF and Office files, and a layout for phones. **Downloads** as Markdown, PDF or DOCX, and **Ask Folio AI**, are switched on per space. Ask runs in Ask mode only, from the public pages of that one space, on Cursor when it resolves, otherwise a shared Claude key (space, instance or environment); a personal key is never used. Whoever owns the key pays. Questions are rate limited per address and per site.
 
-**Never published:** pages with their own access restrictions, the `.agent` folder and templates.
+**For AI agents:** each site serves `llms.txt`, `llms-full.txt` (all listed pages in one file, cut at 200 pages or 2 MB) and a Markdown copy of every page at its address plus `.md`. It is on by default, and off while search engines are not allowed to index the site; switch it off in **Site & PDF settings**.
+
+**Never published:** pages with their own access restrictions and everything below them, the `.agent` folder and templates.
 
 ## Look and SEO
 

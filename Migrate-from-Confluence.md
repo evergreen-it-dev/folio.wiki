@@ -24,7 +24,7 @@ Page restrictions and space permissions, comments (inline comment markers are dr
 5. **Choose the target:** a new space, or an existing space plus a path inside it.
 6. **Include child pages** (on by default) and start. Progress shows pages imported out of the total, and the import keeps running in the background if you close the dialog.
 7. **Open the space** and check it: headings, tables, callouts, images, links, attachments.
-8. **Rebuild access:** map Confluence space permissions to Folio roles (admin, editor, viewer) and Confluence page restrictions to Folio page access. A restriction on a parent does not protect its children in Folio, so lock each page that must stay closed.
+8. **Rebuild access:** map Confluence space permissions to Folio roles (admin, editor, viewer) and Confluence page restrictions to Folio page access. A restriction on a page also closes its child pages in Folio, so restrict the top page of a closed branch.
 
 If the token is rejected the dialog says so (invalid, no access, page not found, rate limited, Confluence unavailable). Confluence reports a missing page and missing access the same way, so check the link and the token's rights.
 

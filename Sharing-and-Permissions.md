@@ -10,7 +10,7 @@
 | **Editor** | Read and edit pages, tables, boards and forms |
 | **Admin** | Edit, plus manage the space's access, settings, keys and publishing |
 
-Roles belong to the space. An instance administrator creates people and invitations; they can grant themselves access to a private space, but that is written to the audit log and marked for everyone to see.
+Roles belong to the space, and a person can also hold one through a group (see Groups below). An instance administrator creates people and invitations; they can grant themselves access to a private space, but that is written to the audit log and marked for everyone to see.
 
 ## Space visibility
 
@@ -26,18 +26,31 @@ People down the side, spaces across the top, a role in every cell. Change one ce
 
 Any page can be narrower than its space: open to all members, to you only, or to chosen people with view or edit rights. Tree, search, quick switcher, backlinks, graph, bases, artifacts, export, copy, live editing, MCP and the assistant all filter out pages a person cannot open.
 
-**A restriction is not inherited by child pages.** There is no "close the whole subtree" mode, so lock each page that must stay closed. A file in the repository is hidden from a member only while every page linking to it is closed to them.
+**A restriction is inherited by child pages**, as view restrictions are in Confluence: a page is readable only by whoever passes its own restriction and those of all its restricted ancestors, so a child can narrow its parent's audience but never widen it. The page access dialog shows "Restricted by parent page ..." and who can open the page, and the sidebar marks restricted pages with a lock. A file in the repository is hidden from a member only while every page linking to it is closed to them.
 
 ## Getting people in
 
 1. **Invitation link** with a preset space and role, an expiry date and a use limit; optionally pinned to an email.
 2. **Access requests:** someone who opens a space they cannot see asks for access; admins are notified and pick the role.
 3. **Sign in with Google**, limited to the email domains you list; a new person gets an account and no access until someone grants it ([setup](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md#sign-in-with-google)).
-4. **Deactivate** an account without deleting what the person wrote.
+4. **Single sign-on** (below).
+5. **Deactivate** an account without deleting what the person wrote. Its sessions, personal API tokens and connected apps stop working at once.
+
+## Groups
+
+A group is a named set of people that holds a role in a space or a grant on a restricted page, like a single person. A person's role is the highest of their own and their active groups'. Instance administrators create groups; a group's managers edit its members; a space administrator grants or revokes a group's role in their own space. Groups appear in the **Groups** tab of the Access page, in the access matrix, the members dialog, page access and invitations. They do not nest, and there are no group @mentions.
+
+## Single sign-on and SCIM
+
+People can sign in through any OpenID Connect provider (Keycloak, Authentik, Entra ID, Okta, Google) or a SAML 2.0 IdP. An instance administrator sets providers up under **Single sign-on** in the account menu (or with `FOLIO_OIDC_<SLUG>_*` and `FOLIO_SAML_<SLUG>_*` variables), with a "Test connection". Password sign-in can be switched off for your domains. Groups can be filled from the provider's groups at each sign-in, and SCIM 2.0 (`/scim/v2`) can create, update and deactivate people and groups. There is no LDAP. Setup: [INSTALL.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md#single-sign-on-openid-connect).
+
+## Sessions and audit log
+
+Everyone sees their sessions in **Settings** and can sign out their other devices; an instance administrator can end one or all sessions of a person. Instance administrators read the **Audit log** (account menu): filter by actor, action, target and dates, and export CSV (up to 100,000 rows). Space administrators keep the access log of their own space, which names the person for every grant and removal.
 
 ## Share links
 
-A link to a page for people without an account: **view or edit**, one page or "with child pages" (pages with their own restrictions, and everything below them, are left out). Add `.md` to get plain Markdown, handy for external agents. Edits by guests reach Git with matching authorship. Restricting a page later also removes it from existing links. Links are created and revoked only in the browser, never with an API token.
+A link to a page for people without an account (a signed-in person who opens it is sent to the page in their own account, with their own rights): **view or edit**, one page or "with child pages" (pages with their own restrictions, and everything below them, are left out). Add `.md` to get plain Markdown, handy for external agents. Edits by guests reach Git with matching authorship. Restricting a page later also removes it from existing links. Links are created and revoked only in the browser, never with an API token.
 
 A form can also take answers without an account: it needs both the public flag and a valid share link ([Data Tables and Forms](Data-Tables-and-Forms)).
 
@@ -55,9 +68,8 @@ Per space: space menu, **AI agents**, **Edit at once** (the default) or **Send e
 
 ## Limits
 
-- No user groups, no SSO or SCIM; sign-in is email and password, optionally Google.
+- No LDAP, no nested groups. Sign-in is email and password, Google, or single sign-on (OpenID Connect, SAML 2.0).
 - No end-to-end encryption of content.
-- Page rights are not inherited (above).
 - Someone with edit rights on the Git repository can change files outside Folio's rules; the repository's own access is separate.
 - A Chat preview shows a restricted page's title to the whole channel ([Slack and Teams Link Previews](Slack-and-Teams-Link-Previews)).
 

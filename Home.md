@@ -11,7 +11,7 @@ This wiki is the practical guide for teams adopting it. For the full reference s
 - Product teams that keep docs in a `docs/` folder and want writers to edit it in a browser.
 - Teams that want an assistant and agents working on the wiki, with the rights of the person who asks.
 
-Not a fit if you need SSO or user groups today, a hosted cloud service, or serverless hosting. Folio needs a long-running server with PostgreSQL and Redis ([limits](https://github.com/evergreen-it-dev/folio/blob/main/docs/LIMITATIONS.md)).
+Not a fit if you need LDAP, a hosted cloud service, or serverless hosting. Folio needs a long-running server with PostgreSQL and Redis ([limits](https://github.com/evergreen-it-dev/folio/blob/main/docs/LIMITATIONS.md)).
 
 ## Try it in two minutes
 

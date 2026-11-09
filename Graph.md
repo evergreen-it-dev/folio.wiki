@@ -1,6 +1,6 @@
 # Graph
 
-**The graph draws a space as a map of pages and the links between them, and it applies page access inside the query.** A page you cannot open is never a node, a ghost or an edge, so the graph can look sparser to you than to an administrator, and it never hints that a hidden page exists. Added in Folio 0.3 and extended in 0.4.
+**The graph draws a space as a map of pages and the links between them, and it applies page access inside the query.** A page you cannot open is never a node, a ghost or an edge, so the graph can look sparser to you than to an administrator, and it never hints that a hidden page exists. Added in Folio 0.4.
 
 ## Space graph
 
@@ -16,7 +16,7 @@ Links count whatever way they are written: Markdown links, wikilinks, embeds, an
 
 ## Local graph
 
-At the top of a document's right-hand panel, next to Outline and Notes. It shows the page and its neighbours **1 to 3 links away**, following links out, in or both, with parent, children and siblings counted as neighbours. Use the **Depth** buttons and open it full size when you need room. Tables, boards and forms have no such panel: open their neighbourhood from the space graph.
+At the top of a document's right-hand panel, next to Outline and Notes. It shows the page and its neighbours **1 to 3 links away**, following links out, in or both, with parent, children and siblings counted as neighbours. The **Showing:** line under the graph opens the depth menu (direct links, + neighbours' links, + one more step); open it full size when you need room. Tables, boards and forms have no such panel: open their neighbourhood from the space graph.
 
 ## What it is good for
 

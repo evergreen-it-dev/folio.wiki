@@ -8,7 +8,7 @@
 
 **Does it work offline?** Documents and boards you opened on the device stay editable, and new ones can be created; they reach the server by themselves. Data tables, forms, uploads and templates need a connection, and so does opening Folio in a fresh browser session.
 
-**Do you support SSO, SAML, SCIM or user groups?** No. Sign-in is email and password, optionally Google for listed domains. There is no end-to-end encryption of content.
+**Do you support SSO, SAML, SCIM or user groups?** Yes, since 0.4.2: single sign-on through OpenID Connect or SAML 2.0, SCIM 2.0 provisioning, and groups that hold roles in spaces and on pages ([Sharing and Permissions](Sharing-and-Permissions)). There is no LDAP and no end-to-end encryption of content.
 
 **Is there a hosted cloud version?** Not documented. You run the server (Docker, PostgreSQL, Redis, a persistent disk). Serverless hosting cannot run it.
 

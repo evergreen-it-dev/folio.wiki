@@ -25,7 +25,7 @@ The **properties panel** (collapsed by default) shows a page's front matter keys
 
 ## Search
 
-Press `Cmd+K` (quick switcher) or search in a space.
+Press `Cmd/Ctrl+K` (quick switcher) or use the **Search** row in the sidebar.
 
 | Write | Finds |
 |---|---|

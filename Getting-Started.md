@@ -41,7 +41,7 @@ Roles are per space: **admin**, **editor**, **viewer**. A space is private (memb
 2. Send it. The person creates an account and lands in the space.
 3. Narrow a single page when needed: open to all members, to you only, or to chosen people.
 
-Optional: [Sign in with Google](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md#sign-in-with-google) for listed email domains. See [Sharing and Permissions](Sharing-and-Permissions).
+Optional: [Sign in with Google](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md#sign-in-with-google) for listed email domains, or single sign-on through your identity provider (OpenID Connect or SAML 2.0). Groups can hold roles too. See [Sharing and Permissions](Sharing-and-Permissions).
 
 ## 5. Write the first page, board and table
 
@@ -50,6 +50,7 @@ Press `+` in the tree or use `/` in a page.
 - **Page:** Reading, Live edit or Source (plain Markdown). `[[` links a page, `@` mentions a person.
 - **Board:** a whiteboard, drawn together ([Boards](Boards)).
 - **Table:** typed columns and views, with an optional form ([Data Tables and Forms](Data-Tables-and-Forms)).
+- **Comments:** select text and press **Comment** to start a thread. An @mention or a reply shows in the bell (there is no email). Every line with the word TODO is collected in the **TODO** section of the right panel.
 
 Start from a [free template](https://foliowiki.online/templates/?utm_source=github&utm_medium=wiki): meeting notes, runbook, onboarding checklist.
 

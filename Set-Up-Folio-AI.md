@@ -6,9 +6,9 @@
 
 Folio does not resell AI and adds no markup: whoever owns the key pays. Cursor and Claude (an Anthropic API key, billed by usage; a Claude subscription cannot be used) work with keys. See [Folio AI on Claude](Folio-AI-on-Claude) for what each one needs. A run uses the first key that exists, in this order:
 
-1. **Personal key**: each person adds their own in account settings (AI assistant).
+1. **Personal key**: each person adds their own in **Settings**, section **Folio AI**.
 2. **Space key**: a space administrator sets it in the space menu, **Folio AI key**.
-3. **Instance key**: an instance administrator sets it on the **Shared key** tab of Assistant analytics, and can **turn personal keys off** so everyone uses the shared one.
+3. **Instance key**: an instance administrator sets it on the **Shared key** tab of Assistant analytics, and can untick **Allow members to use their own personal keys** so everyone uses the shared one.
 4. **`CURSOR_API_KEY`** or **`ANTHROPIC_API_KEY`** in the server environment (`.env`), one per provider.
 
 Shared keys are encrypted with `FOLIO_SECRET`, never shown again after saving, and every change is in the audit log. Visitors of a [public site](Publish-a-Public-Website) have no key of their own; their questions use Cursor when it resolves, otherwise a shared Claude key (space, instance or environment). A personal key is never used for visitors.
@@ -36,6 +36,8 @@ Every change is a Git commit under your name and can be reverted from the page h
 ## 4. Teach it with `.agent`
 
 Every space has a `.agent` folder. Pages in it become the assistant's instructions for that space, in Ask and Agent modes alike: its role, tone, glossary, rules, templates, the process to walk people through. Only space administrators see and edit it. About 60,000 characters are used; if there is more, whole pages at the end are left out and the assistant says so. Different spaces get different agents: support answers like support, legal never improvises.
+
+A page named `writing-rules` in `.agent` holds the team's style rules (administrators add a starter with **Create writing rules**). A document's "..." menu then offers **Check against writing rules**: the assistant lists each finding with the rule, the quoted text and a rewrite, and **Fix with Agent** hands them to Agent mode.
 
 Don't put secrets in `.agent`: on a public site a visitor can get the rules paraphrased.
 
