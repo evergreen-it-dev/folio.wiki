@@ -4,6 +4,16 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
+## What's new in 0.4.6
+
+- **Install as an app and read offline:** save Markdown documents on a trusted device and read them without a connection ([guide](Install-as-an-App-and-Offline-Reading); thanks @HarryJhin, [#27](https://github.com/evergreen-it-dev/folio/pull/27)). `FOLIO_PWA=off` switches it off.
+- **Signed images for amd64 and arm64:** each platform builds on a native runner, the image is signed with cosign (keyless) and carries an SBOM and provenance; the arm64 image is published again (thanks @babs, [#25](https://github.com/evergreen-it-dev/folio/pull/25), fixes [#24](https://github.com/evergreen-it-dev/folio/issues/24)). See [Backups, Updates and Monitoring](Backups-Updates-and-Monitoring).
+- **Editing:** a link popover (the link button and ⇧⌘K), tall tables that scroll inside their own frame with a sticky header, a status tag button in the table cell format bar, and a pasted Folio page address becomes a link titled with the page.
+- **Large spaces:** the page tree renders only the rows in view, so folders with thousands of pages stay responsive ([#20](https://github.com/evergreen-it-dev/folio/issues/20)); the page tree and template list no longer load every page's indexed text ([#19](https://github.com/evergreen-it-dev/folio/issues/19)).
+- **Fixes and security:** comments anchor to any selection in reading mode, a page path that is already a file answers 409 instead of a server error, and dependency updates (hono, @hono/node-server, glob) clear the open security advisories. The MCP endpoint also has a stdio bridge ([Connect AI Agents](Connect-AI-Agents)).
+
+Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md).
+
 ## Who it is for
 
 - Teams leaving Confluence or Notion who want their content as readable files they own.
@@ -34,6 +44,7 @@ Not a fit if you need LDAP, a hosted cloud service, or serverless hosting. Folio
 - [Artifacts](Artifacts): publish Claude artifacts and Cursor canvases as interactive pages.
 - [Properties, Tags, Search and Bases](Properties-Tags-Search-and-Bases), [Graph](Graph)
 - [Publish a Public Website](Publish-a-Public-Website)
+- [Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading): install Folio from the browser, save documents for offline reading.
 
 **AI and agents**
 - [Set Up Folio AI](Set-Up-Folio-AI), [Folio AI on Claude](Folio-AI-on-Claude), [Connect AI Agents](Connect-AI-Agents), [Team Skills](Team-Skills), [Set Up Onboarding](Set-Up-Onboarding)

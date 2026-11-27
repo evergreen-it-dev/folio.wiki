@@ -6,7 +6,7 @@
 
 **Where does my data live?** Page content is files in a Git repository on your server (and on your remote, if connected). PostgreSQL holds the index, access rights and live-editing state. Stop using Folio and the files are still there. See [Backups, Updates and Monitoring](Backups-Updates-and-Monitoring).
 
-**Does it work offline?** Documents and boards you opened on the device stay editable, and new ones can be created; they reach the server by themselves. Data tables, forms, uploads and templates need a connection, and so does opening Folio in a fresh browser session.
+**Does it work offline?** Documents and boards you opened on the device stay editable, and new ones can be created; they reach the server by themselves. Data tables, forms, uploads and templates need a connection, and so does opening Folio in a fresh browser session, except for Markdown documents you saved on purpose: since 0.4.6 you can install Folio as an app and save documents for read-only offline reading on a trusted device ([Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)).
 
 **Do you support SSO, SAML, SCIM or user groups?** Yes, since 0.4.2: single sign-on through OpenID Connect or SAML 2.0, SCIM 2.0 provisioning, and groups that hold roles in spaces and on pages ([Sharing and Permissions](Sharing-and-Permissions)). There is no LDAP and no end-to-end encryption of content.
 
@@ -39,10 +39,11 @@
 | Confluence import: "token invalid" or "not found" | Check the token's rights and the link; Confluence reports a missing page and missing access identically ([Migrate from Confluence](Migrate-from-Confluence)) |
 | An MCP client cannot connect | Check `PUBLIC_URL`, HTTPS for OAuth clients, the token scope, and that a header client sends `Authorization: Bearer folio_pat_...` ([Connect AI Agents](Connect-AI-Agents)) |
 | An artifact page is blank, or says "works partially" | It loads something from a host that is not on the CDN list, or calls Claude or your own API, which an artifact cannot do. Ask the agent to inline the data and use only the allowed CDNs ([Artifacts](Artifacts)) |
+| Roll back to a version older than 0.4.6 and browsers still show the offline reader | Set `FOLIO_PWA=off` first, wait a day, then deploy the older image ([Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)) |
 | Start from scratch | `docker compose down --volumes` deletes every page and account |
 
 The complete list of limits: [LIMITATIONS.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/LIMITATIONS.md).
 
 ## See also
 
-[Install guides](https://foliowiki.online/install/?utm_source=github&utm_medium=wiki) · [Getting Started](Getting-Started) · [Folio vs. Notion](https://foliowiki.online/compare/notion/?utm_source=github&utm_medium=wiki) · [Alternatives](https://foliowiki.online/alternatives/self-hosted-wiki/?utm_source=github&utm_medium=wiki)
+[Install guides](https://foliowiki.online/install/?utm_source=github&utm_medium=wiki) · [Getting Started](Getting-Started) · [Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading) · [Folio vs. Notion](https://foliowiki.online/compare/notion/?utm_source=github&utm_medium=wiki) · [Alternatives](https://foliowiki.online/alternatives/self-hosted-wiki/?utm_source=github&utm_medium=wiki)

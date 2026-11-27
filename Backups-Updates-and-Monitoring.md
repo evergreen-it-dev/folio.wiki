@@ -29,6 +29,16 @@ Published-image installs: `docker compose pull && docker compose up -d`, or `./i
 
 - **Migrations run at start and move forward only.** The project ships forward SQL migrations and no downgrade scripts, so going back means restoring the backup.
 - **The first start after some upgrades re-reads every document.** The page index is rebuilt once; the server starts listening first, but a very large space can answer slowly for a few minutes, and tags, links and graph data are incomplete until the scan passes it.
+- **Images are signed (0.4.6 and later).** `ghcr.io/evergreen-it-dev/folio` is built for amd64 and arm64, each on a native runner (the arm64 image is published again), signed with cosign keyless, and carries an SBOM and build provenance. To verify a tag with cosign v3:
+
+  ```bash
+  cosign verify ghcr.io/evergreen-it-dev/folio:<tag> \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+    --certificate-identity-regexp '^https://github\.com/evergreen-it-dev/folio/\.github/workflows/publish-image\.yml@'
+  ```
+
+  Thanks to @babs ([#25](https://github.com/evergreen-it-dev/folio/pull/25), fixes [#24](https://github.com/evergreen-it-dev/folio/issues/24)).
+- **New in 0.4.6: `FOLIO_PWA`.** It is on by default; `FOLIO_PWA=off` switches off the installable app and offline reader. Before rolling back to an older version, set it first and wait a day ([Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)).
 - New settings are optional; an unset one keeps its default or leaves its feature off. Read the [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md) for the version you jump to (0.4.0 adds migrations 045 to 048; 0.4.4 adds 061 to 063, 0.4.5 adds 064).
 
 ## Monitoring

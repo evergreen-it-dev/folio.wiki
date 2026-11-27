@@ -39,7 +39,7 @@ Comment on a single element of a board: the thread is attached to that element. 
 - A reaction goes on one selected shape, not on arrows, lines or freehand strokes; a note inside a group is selected as the group.
 - A reader without edit rights sees a static picture; the Excalidraw editor is not enabled for them. On public sites a board is a picture too.
 - Viewers can see reactions but cannot add them.
-- Offline: boards you opened before stay editable and a new board can be created offline (the editor is fetched a few seconds after Folio opens); they sync when the connection returns.
+- Offline: boards you opened before stay editable and a new board can be created offline (the editor is fetched a few seconds after Folio opens); they sync when the connection returns. Saved read-only copies for a fresh offline session cover Markdown documents, not boards ([Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)).
 
 ## See also
 

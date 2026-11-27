@@ -17,6 +17,7 @@
 - [Properties, Tags, Search and Bases](Properties-Tags-Search-and-Bases)
 - [Graph](Graph)
 - [Publish a Public Website](Publish-a-Public-Website)
+- [Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)
 
 **AI and agents**
 - [Set Up Folio AI](Set-Up-Folio-AI)

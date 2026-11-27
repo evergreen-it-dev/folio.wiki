@@ -64,7 +64,7 @@ Start from a [free template](https://foliowiki.online/templates/?utm_source=gith
 
 - Editing in a browser commits to Git about 90 seconds after the space goes quiet; **Sync** commits at once.
 - File names of new pages are Latin only (the title can be in any language).
-- Data tables, forms and uploads need a connection; documents and boards you opened before work offline.
+- Data tables, forms and uploads need a connection; documents and boards you opened before work offline. You can also install Folio as an app and save documents for offline reading ([Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)).
 
 ## See also
 

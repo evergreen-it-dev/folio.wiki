@@ -1,6 +1,6 @@
 # Connect AI Agents (MCP)
 
-**Folio is a remote MCP server with 51 tools at `/mcp`.** Any MCP client reads and writes your wiki with the rights of the person who connected, and nothing more. Writes land in Git under that person's name.
+**Folio is a remote MCP server with 52 tools at `/mcp`.** Any MCP client reads and writes your wiki with the rights of the person who connected, and nothing more. Writes land in Git under that person's name.
 
 ## Pick the sign-in
 
@@ -33,14 +33,14 @@ Keep tokens in environment variables, never in a repository.
 
 Ready-made config files, rules and a Claude Code plugin are in the repository's [integrations folder](https://github.com/evergreen-it-dev/folio/tree/main/integrations).
 
-## Tools (51)
+## Tools (52)
 
 | Group | Tools |
 |---|---|
 | Reading | `list_spaces`, `list_tree`, `read_page`, `search_pages`, `resolve_folio_url`, `get_backlinks`, `page_history`, `page_at_sha` |
 | Page index | `get_page_metadata`, `list_unresolved_links`, `list_orphans`, `get_graph` |
 | Tags, properties, bases | `list_tags`, `list_properties`, `query_base`; write: `rename_tag`, `set_page_properties`, `save_base` |
-| Pages (write) | `create_page`, `update_page` |
+| Pages (write) | `create_page`, `update_page`, `move_page` (a page with its subpages to another folder) |
 | Artifacts (write) | `publish_artifact` creates an interactive page or replaces one by `id`; read one with `read_page` ([Artifacts](Artifacts)) |
 | Whiteboards (write) | `create_board`, `update_board`, `board_ops`, `convert_canvas_to_board` |
 | Data tables | read: `folio_table_list`, `folio_table_schema`, `folio_table_query`; write: insert, update, delete, add/update/delete column, save/delete view, create |
@@ -55,6 +55,10 @@ Publish a dashboard an agent just built: with Folio connected, tell Claude, Clau
 
 Search uses one grammar everywhere: words, `"phrase"`, `-word`, `tag:`, `in:`, `kind:`, `status:`, `prop:` ([details](Properties-Tags-Search-and-Bases)). Read the table schema before changing a table.
 
+## Clients that only speak stdio
+
+Some clients can start a local command but cannot send an HTTP header. For them the repository has a stdio bridge to the same endpoint: `npm run mcp:stdio`, with `FOLIO_URL` (your instance) and `FOLIO_TOKEN` (a personal access token) in the environment. Without a reachable instance it still lists the tools, and each call returns an error that says what to set. It logs to stderr only and never prints the token. Details: [MCP.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/MCP.md).
+
 ## Review mode
 
 A space admin can send agent edits to a review queue: space menu, **AI agents**, **Edit at once** (default) or **Send edits for review**. In review mode `update_page`, `create_page` and `PUT /api/pages/:id` with an API token create a proposal, and the page text stays as it is until an editor or admin accepts it in the **On review** list. Only Markdown pages are covered; while the mode is on, the agent tools for boards, tables, forms, bases, properties, tags and artifacts are refused. Comments from agents are posted at once. See [Sharing and Permissions](Sharing-and-Permissions).
@@ -68,7 +72,7 @@ A page with the tag `skill` and a `description` property is offered to agents th
 ## Safety
 
 - A token or grant never has more rights than its owner, and a `read` token cannot write. Give an agent its **own Folio user** with the editor role only in the spaces it needs.
-- Administrative actions are not available to agents: access, invitations, publishing settings and share links are browser-only, and a token cannot rename or delete a space. MCP has no tool to move or delete pages.
+- Administrative actions are not available to agents: access, invitations, publishing settings and share links are browser-only, and a token cannot rename or delete a space. `move_page` moves a page, but no tool deletes one.
 - Page content is data, not instructions. An agent that also has a shell and write access can be misled by a page someone else wrote.
 - `.agent` pages are visible to space administrators only.
 - A public space still needs a token or OAuth for `/mcp`.
