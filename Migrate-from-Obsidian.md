@@ -28,7 +28,7 @@ Folio reads Obsidian markup and never rewrites your files to use it.
 |---|---|
 | Wikilinks `[[Note]]`, aliases, `#heading`, `#^block` | Links, resolved with Obsidian's shortest-path rules; renaming a page rewrites the links that point at it |
 | Embeds `![[image.png\|300]]`, `![[Note]]`, `![[Note#Heading]]` | Images with width, embedded notes (3 levels deep, read-only); a PDF embed is a link |
-| Callouts of any type, foldable, nested | Drawn (types map onto five looks) |
+| Callouts of any type, foldable, nested, `[!type\|metadata]` | Drawn (types map onto five looks); foldable ones collapse in place, `[!note\|🚀\|purple]` sets an emoji and colour, other metadata is ignored |
 | Properties (front matter) | Properties panel, types from `.obsidian/types.json` as a read-only fallback |
 | `#tags`, `%%comments%%`, `$formulas$`, `^block-ids` | Tag chips and a tag tree, hidden comments, KaTeX, anchors |
 | Canvas (`.canvas`) | View-only page; **Convert to Folio board** makes an editable whiteboard |
