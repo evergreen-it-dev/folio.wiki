@@ -28,6 +28,8 @@ Any page can be narrower than its space: open to all members, to you only, or to
 
 **A restriction is inherited by child pages**, as view restrictions are in Confluence: a page is readable only by whoever passes its own restriction and those of all its restricted ancestors, so a child can narrow its parent's audience but never widen it. The page access dialog shows "Restricted by parent page ..." and who can open the page, and the sidebar marks restricted pages with a lock. A file in the repository is hidden from a member only while every page linking to it is closed to them.
 
+**Requesting access to a restricted page (0.4.7).** A member who is shut out of a page restricted to named people can request access to that page. The request goes to the owner of the restriction (to the space admins only when no owner is active), who grants **viewer** or **editor** from the notification bell. A Folio admin can give themselves access from the share banner or the "no access" screen: it creates a recorded grant (and a viewer membership if they have no role), shown as `access.self_grant` in the space access log. A share link to such a page no longer offers an admin "Add me to the space", because a space role does not open it; the banner says only its owner can let them in.
+
 ## Getting people in
 
 1. **Invitation link** with a preset space and role, an expiry date and a use limit; optionally pinned to an email.

@@ -4,13 +4,15 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
-## What's new in 0.4.6
+## What's new in 0.4.7
 
-- **Install as an app and read offline:** save Markdown documents on a trusted device and read them without a connection ([guide](Install-as-an-App-and-Offline-Reading); thanks @HarryJhin, [#27](https://github.com/evergreen-it-dev/folio/pull/27)). `FOLIO_PWA=off` switches it off.
-- **Signed images for amd64 and arm64:** each platform builds on a native runner, the image is signed with cosign (keyless) and carries an SBOM and provenance; the arm64 image is published again (thanks @babs, [#25](https://github.com/evergreen-it-dev/folio/pull/25), fixes [#24](https://github.com/evergreen-it-dev/folio/issues/24)). See [Backups, Updates and Monitoring](Backups-Updates-and-Monitoring).
-- **Editing:** a link popover (the link button and ⇧⌘K), tall tables that scroll inside their own frame with a sticky header, a status tag button in the table cell format bar, and a pasted Folio page address becomes a link titled with the page.
-- **Large spaces:** the page tree renders only the rows in view, so folders with thousands of pages stay responsive ([#20](https://github.com/evergreen-it-dev/folio/issues/20)); the page tree and template list no longer load every page's indexed text ([#19](https://github.com/evergreen-it-dev/folio/issues/19)).
-- **Fixes and security:** comments anchor to any selection in reading mode, a page path that is already a file answers 409 instead of a server error, and dependency updates (hono, @hono/node-server, glob) clear the open security advisories. The MCP endpoint also has a stdio bridge ([Connect AI Agents](Connect-AI-Agents)).
+- **Access requests for restricted pages:** a member shut out of a page restricted to named people can ask for access; the owner of the restriction grants viewer or editor from the bell. A Folio admin can add themselves, and it is recorded in the space access log ([Sharing and Permissions](Sharing-and-Permissions)).
+- **Home-server install kits:** Unraid (container template), Umbrel (app folder) and CasaOS (Compose with app-store metadata) in `deploy/` ([Getting Started](Getting-Started)).
+- **Plain `http://` home servers work without `PUBLIC_URL`:** the sign-in cookie is HTTPS-only only for HTTPS requests, and links keep the port. Internet-facing instances and any with single sign-on should still set `PUBLIC_URL`.
+- **Sign-in language switcher:** English and Ukrainian on the sign-in and first-run screens.
+- **Editor:** comments on text inside table cells, a Clear formatting button (⌘\\), a start number for numbered lists (click the number), ⌘D to duplicate lines, a new find and replace panel with a match counter, one Callout menu with distinct icons, and tooltips on every toolbar button. Enter at the start of a heading, list-type switching, blocks inserted from a list item, the column resize line, Tab in the last table cell, the page link preview and double-click on links and the page title all behave as expected now.
+- **Fixes:** ordered lists in table cells keep their starting number ([#21](https://github.com/evergreen-it-dev/folio/pull/21)) and the image editor closes on an outside press or scroll ([#22](https://github.com/evergreen-it-dev/folio/pull/22)), both thanks to @adsd2004; data tables follow the dark theme; Folio AI on Cursor no longer fails with "Agent already exists" when a message is sent during the panel warm-up.
+- **Dependencies:** 58 minor and patch updates, jsdom 31 and @fastify/multipart 10.
 
 Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md).
 

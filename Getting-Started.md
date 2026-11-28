@@ -16,7 +16,7 @@ cd folio
 docker compose up -d
 ```
 
-The first start builds the app and takes a few minutes (about 1 GB). Open <http://localhost:4870>; **the first account you create becomes the instance administrator**.
+The first start builds the app and takes a few minutes (about 1 GB). Open <http://localhost:4870>; **the first account you create becomes the instance administrator**. The sign-in and first-run screens have an English/Ukrainian language switcher in the corner.
 
 For a team, use a server. Minimum sizing everywhere: 2 GB RAM, 1 vCPU, 10 GB disk.
 
@@ -25,9 +25,10 @@ For a team, use a server. Minimum sizing everywhere: 2 GB RAM, 1 vCPU, 10 GB dis
 | Any Linux server | `curl -fsSL https://raw.githubusercontent.com/evergreen-it-dev/folio/main/deploy/vps/install.sh \| bash` ([guide](https://foliowiki.online/install/vps/?utm_source=github&utm_medium=wiki)) |
 | Render | Blueprint, paid plan because of the disk ([guide](https://foliowiki.online/install/render/?utm_source=github&utm_medium=wiki)) |
 | Railway | [one-click template](https://railway.com/deploy/folio) ([guide](https://foliowiki.online/install/railway/?utm_source=github&utm_medium=wiki)) |
+| Home server: Unraid, Umbrel, CasaOS | Kits in the repository's [`deploy/`](https://github.com/evergreen-it-dev/folio/tree/main/deploy): an Unraid container template, an Umbrel app folder, a CasaOS Compose file with app-store metadata |
 | Coolify, DigitalOcean, Dokploy, CapRover, Easypanel, Portainer, Fly.io | [all install guides](https://foliowiki.online/install/?utm_source=github&utm_medium=wiki) |
 
-Set `PUBLIC_URL` to the exact address people type (invitation and share links are built from it). Serverless hosting (Vercel, Netlify) cannot run Folio. Details: [INSTALL.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md).
+Set `PUBLIC_URL` to the exact address people type (invitation and share links are built from it). On a home server opened over plain `http://` you can leave it unset: the sign-in cookie is HTTPS-only only for requests that arrive over HTTPS, and links use the address the request came to, port included. Instances reachable from the internet, and any with single sign-on, should still set it. Serverless hosting (Vercel, Netlify) cannot run Folio. Details: [INSTALL.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md).
 
 ## 3. Create the first space
 

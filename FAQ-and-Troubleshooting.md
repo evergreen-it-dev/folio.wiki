@@ -28,7 +28,7 @@
 |---|---|
 | The page does not open | `docker compose ps` and `docker compose logs app --tail 100` |
 | Port 4870 is in use | Put `FOLIO_PORT=4880` in `.env`, set `PUBLIC_URL` to match, `docker compose up -d` |
-| Sign-in does nothing on a server | The browser address and `PUBLIC_URL` must match exactly, including `http` or `https` |
+| Sign-in does nothing on a server | The browser address and `PUBLIC_URL` must match exactly, including `http` or `https`. With `PUBLIC_URL` unset (0.4.7 and later) a plain `http://` home server works and links keep the port; set it for internet-facing instances and for single sign-on |
 | Real-time editing or live tables do not update | The reverse proxy must pass WebSocket connections (`Upgrade`, `Connection`; `/collab` on public sites) |
 | Public site address opens main Folio, a 404 or a certificate error | Keep the original `Host` header, a subdomain is exactly one label under `PUBLIC_SITES_DOMAIN`, check DNS and certificate; changes take up to ten seconds |
 | Space shows **Conflict** | Open the listed pages, fix the markers as plain text, or **Take the version from git** (a backup branch is made first) |
