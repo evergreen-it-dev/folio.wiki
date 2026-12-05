@@ -1,17 +1,17 @@
 # Set Up Folio AI
 
-**Folio AI is the assistant in the side panel. It runs on the model you connect (Cursor or Claude), it works with your wiki through the same tools an outside agent gets over MCP, and it never has more rights than the person asking.** Without a key, everything else in Folio works as usual.
+**Folio AI is the assistant in the side panel. It runs on the model you connect (Cursor, Claude, MiniMax or any OpenAI-compatible endpoint), it works with your wiki through the same tools an outside agent gets over MCP, and it never has more rights than the person asking.** Models without their own safety harness run in a hardened mode, with approval before deletes ([details](Folio-AI-Models-and-Hardened-Mode)). Without a connection, everything else in Folio works as usual.
 
-## 1. Provide a key
+## 1. Connect a model
 
-Folio does not resell AI and adds no markup: whoever owns the key pays. Cursor and Claude (an Anthropic API key, billed by usage; a Claude subscription cannot be used) work with keys. See [Folio AI on Claude](Folio-AI-on-Claude) for what each one needs. A run uses the first key that exists, in this order:
+Folio does not resell AI and adds no markup: whoever owns the key pays. Cursor, Claude (an Anthropic API key, billed by usage; a Claude subscription cannot be used), MiniMax and any OpenAI-compatible endpoint (OpenRouter, Ollama, vLLM, LM Studio, the OpenAI API) work with keys. See [Folio AI Models and Hardened Mode](Folio-AI-Models-and-Hardened-Mode) and [Folio AI on Claude](Folio-AI-on-Claude) for what each one needs. A run uses the first key that exists, in this order:
 
 1. **Personal key**: each person adds their own in **Settings**, section **Folio AI**.
 2. **Space key**: a space administrator sets it in the space menu, **Folio AI key**.
 3. **Instance key**: an instance administrator sets it on the **Shared key** tab of Assistant analytics, and can untick **Allow members to use their own personal keys** so everyone uses the shared one.
-4. **`CURSOR_API_KEY`** or **`ANTHROPIC_API_KEY`** in the server environment (`.env`), one per provider.
+4. **`CURSOR_API_KEY`**, **`ANTHROPIC_API_KEY`**, **`MINIMAX_API_KEY`** or **`OPENAI_COMPAT_BASE_URL`** with **`OPENAI_COMPAT_MODELS`** in the server environment (`.env`), one per provider.
 
-Shared keys are encrypted with `FOLIO_SECRET`, never shown again after saving, and every change is in the audit log. Visitors of a [public site](Publish-a-Public-Website) have no key of their own; their questions use Cursor when it resolves, otherwise a shared Claude key (space, instance or environment). A personal key is never used for visitors.
+Shared keys are encrypted with `FOLIO_SECRET`, never shown again after saving, and every change is in the audit log. Visitors of a [public site](Publish-a-Public-Website) have no key of their own; their questions use Cursor when it resolves, otherwise a shared Claude, MiniMax or OpenAI-compatible connection (space, instance or environment). A personal key is never used for visitors.
 
 ## 2. Ask or Agent
 
@@ -50,7 +50,7 @@ Instance administrators open **Assistant analytics** (`/admin/assistant`, accoun
 
 ## Limits
 
-- Needs an account with one provider (Cursor, or Claude through an API key), and the pages the assistant reads go to that provider.
+- Needs a connected model (Cursor, Claude through an API key, MiniMax, or an OpenAI-compatible endpoint), and the pages the assistant reads go to that provider or address.
 - Claude remembers only the text of earlier messages between your turns, not earlier tool results.
 - Search is keyword-based, with no embeddings; page titles and wording matter.
 - Links in answers are written by the model: open the source before you act.

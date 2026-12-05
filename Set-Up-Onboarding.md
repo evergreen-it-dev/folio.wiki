@@ -18,7 +18,7 @@
 2. **Add the form.** Create the table "Week-one check answers" with the questions as columns and add a form. Test it with a spare account before sending it.
 3. **Write the `.agent` rules.** Add pages such as *How to answer* (short answers, a `Sources:` line with links), *Tone* and *Escalation* (when to send the person to a human). Starter pages are in the repository's [onboarding package](https://github.com/evergreen-it-dev/folio/tree/main/integrations/onboarding).
 4. **Invite the newcomer** as an editor, or a viewer if they only read. The assistant reads only what that person could open.
-5. **Turn on the assistant:** connect a key for a provider (Cursor or Claude), personal or shared ([Set Up Folio AI](Set-Up-Folio-AI)). The newcomer opens the panel in **Ask** mode.
+5. **Turn on the assistant:** connect a model (Cursor, Claude, MiniMax or an OpenAI-compatible endpoint), personal or shared ([Set Up Folio AI](Set-Up-Folio-AI)). The newcomer opens the panel in **Ask** mode.
 6. **Read the gaps weekly.** As an admin, open **Assistant analytics**, tab **Questions without an answer**: the person's own words, what was missing and the pages the assistant read. Write the missing page; the next person who asks gets the answer with its source.
 
 Space administrators see analytics for the spaces they administer; instance administrators see all. Opening a conversation is written to the audit log and shown to everyone on that conversation.

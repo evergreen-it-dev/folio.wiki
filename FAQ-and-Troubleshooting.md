@@ -12,13 +12,13 @@
 
 **Is there a hosted cloud version?** Not documented. You run the server (Docker, PostgreSQL, Redis, a persistent disk). Serverless hosting cannot run it.
 
-**Which AI provider does the assistant use?** Cursor or Claude (an Anthropic API key). Both work with a personal, space or instance key ([Set Up Folio AI](Set-Up-Folio-AI), [Folio AI on Claude](Folio-AI-on-Claude)). Everything else works without a key.
+**Which AI provider does the assistant use?** Cursor, Claude (an Anthropic API key), MiniMax or any OpenAI-compatible endpoint such as OpenRouter, Ollama, vLLM, LM Studio or the OpenAI API. Each works with a personal, space or instance connection ([Set Up Folio AI](Set-Up-Folio-AI), [Folio AI Models and Hardened Mode](Folio-AI-Models-and-Hardened-Mode), [Folio AI on Claude](Folio-AI-on-Claude)). Everything else works without a key.
 
 **Which Git hosts work?** Saved tokens exist for GitHub and GitLab; other hosts are not documented. A remote can be connected to a space only if it is **empty**; to start from an existing repository, create the space by cloning it.
 
 **Why is the history empty right after I edited?** The commit comes about 90 seconds after the space goes quiet. **Sync** commits at once.
 
-**Languages and mobile?** The interface is English and Ukrainian; content is not translated, and titles can be in any script (new file names are Latin only). There is no mobile app; the layout is responsive.
+**Languages and mobile?** The interface is English, Ukrainian and Korean; content is not translated, and titles can be in any script (new file names are Latin only). There is no mobile app; the layout is responsive.
 
 **Is the demo safe for real data?** No. It is shared and resets every 24 hours.
 

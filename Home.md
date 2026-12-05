@@ -4,7 +4,18 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
-## What's new in 0.4.7
+## What's new in 0.4.8
+
+- **Folio AI on any OpenAI-compatible model:** OpenRouter, Ollama, vLLM, LM Studio, the OpenAI API and more, next to Cursor, Claude and MiniMax. A base URL, an optional key and a list of models, personal, per space or per instance; instance administrators may use local addresses, a space connection stays inside its space ([Folio AI Models and Hardened Mode](Folio-AI-Models-and-Hardened-Mode)).
+- **Hardened mode and approval before deleting:** models without their own safety harness (MiniMax, OpenAI-compatible) get data wrapping, injection flagging, a loop guard and secret masking, and Agent mode asks before a delete tool runs. MiniMax is now on by default.
+- **Tables:** cells write as you type, and take pictures, an emoji grid, status badges and link cards; a long list of editor fixes found by a fuzzer.
+- **Korean interface**, contributed by [@adsd2004](https://github.com/adsd2004) ([#43](https://github.com/evergreen-it-dev/folio/pull/43)).
+- **Teams:** link previews with thumbnails and tables, and a Folio tab with single sign-on. **Dokploy:** Folio is in the official template catalog.
+- **Upgrading:** migrations 066 and 067 run at startup; optional `OPENAI_COMPAT_BASE_URL`, `OPENAI_COMPAT_MODELS`, `OPENAI_COMPAT_API_KEY`.
+
+Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md).
+
+## Earlier: 0.4.7
 
 - **Access requests for restricted pages:** a member shut out of a page restricted to named people can ask for access; the owner of the restriction grants viewer or editor from the bell. A Folio admin can add themselves, and it is recorded in the space access log ([Sharing and Permissions](Sharing-and-Permissions)).
 - **Home-server install kits:** Unraid (container template), Umbrel (app folder) and CasaOS (Compose with app-store metadata) in `deploy/` ([Getting Started](Getting-Started)).

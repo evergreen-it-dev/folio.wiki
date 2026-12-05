@@ -1,6 +1,6 @@
 # Folio AI on Claude
 
-**Folio AI can run on Cursor or on Claude through an Anthropic API key. You choose the model in the assistant panel; whoever owns the key pays.** Folio adds no markup and does not resell AI. This page needs Folio 0.4.5 or later.
+**Folio AI can run on Cursor or on Claude through an Anthropic API key. You choose the model in the assistant panel; whoever owns the key pays.** Folio adds no markup and does not resell AI. This page needs Folio 0.4.5 or later. Since 0.4.8 MiniMax and any OpenAI-compatible endpoint (OpenRouter, Ollama, vLLM, LM Studio, the OpenAI API) work too: see [Folio AI Models and Hardened Mode](Folio-AI-Models-and-Hardened-Mode).
 
 ## What can be connected
 
@@ -26,7 +26,7 @@ Keys are stored encrypted with `FOLIO_SECRET` and are not shown again after savi
 
 ## Public sites
 
-Visitors of a [public site](Publish-a-Public-Website) have no key of their own. Their questions use Cursor when it resolves, otherwise a shared Claude key of the space, the instance or the environment. A personal key is never used there.
+Visitors of a [public site](Publish-a-Public-Website) have no key of their own. Their questions use Cursor when it resolves, otherwise a shared Claude, MiniMax or OpenAI-compatible connection of the space, the instance or the environment. A personal key is never used there.
 
 ## Limits
 

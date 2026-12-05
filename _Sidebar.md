@@ -21,6 +21,7 @@
 
 **AI and agents**
 - [Set Up Folio AI](Set-Up-Folio-AI)
+- [Folio AI Models and Hardened Mode](Folio-AI-Models-and-Hardened-Mode)
 - [Folio AI on Claude](Folio-AI-on-Claude)
 - [Connect AI Agents](Connect-AI-Agents)
 - [Team Skills](Team-Skills)
