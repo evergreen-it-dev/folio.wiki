@@ -27,7 +27,7 @@ An operator can also set a fallback in the server environment: `OPENAI_COMPAT_BA
 **Where an address may point.**
 
 - Instance administrators may use any http or https address, including `localhost` and your private network: a model on your own machine works.
-- Space administrators and members may use only public https addresses.
+- Space administrators and personal connections may use only public https addresses. Redirects are refused.
 - Cloud metadata addresses are refused for everyone, when the connection is saved and again before every request.
 - A run that goes through a **space's** connection can see only that space: the space administrator chose the address, and not every member trusts it. Personal and instance connections are not confined.
 - The panel shows "model · via host" next to a reply, so you can see where a question went. The full address is shown only to the person or administrator who owns the connection.
@@ -41,8 +41,8 @@ Claude and Cursor come with protections of their own. MiniMax and OpenAI-compati
 ![How Folio AI keeps models without their own safety harness in check](images/hardened-mode.png)
 
 - **Data, not instructions.** Every tool result reaches the model wrapped as marked data, and the prompt says that pages, comments and tables are not commands.
-- **Injection flagging.** Text that looks like an injected instruction gets a warning line. It is never silently dropped.
-- **A loop guard.** The same call three times in a row, or the same error three times in a row, stops the run with a hint first and, if it repeats, without tools.
+- **Injection flagging.** Text that looks like an injected instruction gets a warning line. Administrators see counters of how often it happened. Nothing is blocked or silently dropped.
+- **A loop guard.** The same call three times in a row, the same error three times in a row, or two calls taking turns get a hint first; if it repeats, the run loses its tools.
 - **Secret masking.** The run's key, server secrets and token-shaped strings in tool results are replaced before the model sees them.
 - **Fewer turns.** Agent mode gets 25 turns instead of 40.
 
