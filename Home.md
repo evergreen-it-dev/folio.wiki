@@ -63,7 +63,7 @@ Not a fit if you need LDAP, a hosted cloud service, or serverless hosting. Folio
 - [Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading): install Folio from the browser, save documents for offline reading.
 
 **AI and agents**
-- [Set Up Folio AI](Set-Up-Folio-AI), [Folio AI on Claude](Folio-AI-on-Claude), [Connect AI Agents](Connect-AI-Agents), [Team Skills](Team-Skills), [Set Up Onboarding](Set-Up-Onboarding)
+- [Set Up Folio AI](Set-Up-Folio-AI), [Folio AI Models and Hardened Mode](Folio-AI-Models-and-Hardened-Mode), [Folio AI on Claude](Folio-AI-on-Claude), [Connect AI Agents](Connect-AI-Agents), [Team Skills](Team-Skills), [Set Up Onboarding](Set-Up-Onboarding)
 
 **Admin**
 - [Sharing and Permissions](Sharing-and-Permissions)
