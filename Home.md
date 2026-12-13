@@ -4,7 +4,16 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
-## What's new in 0.4.8
+## What's new in 0.4.9
+
+- **Security release:** fixes authorization gaps reported privately by Damien Degois ([@babs](https://github.com/babs)). Details: [GHSA-q7mj-rv5j-pw2m](https://github.com/evergreen-it-dev/folio/security/advisories/GHSA-q7mj-rv5j-pw2m).
+- **API tokens and review mode:** in a space set to **Send edits for review**, an API token's REST writes are refused (403), with a few exceptions; a space's agent mode, git connection, reset to the remote, scan settings and export settings change from a browser session only; the trash through a token covers only spaces its owner administers ([Connect AI Agents](Connect-AI-Agents), [Sharing and Permissions](Sharing-and-Permissions)).
+- **Pages and spaces:** a space's home page cannot be deleted (delete a space from Administration, Spaces); deleting a page needs an editor role on every subpage it takes along; a deleted space's name stays reserved until its trash is purged.
+- **Interface and search:** Spanish, Brazilian Portuguese, French and Japanese interfaces; search finds Japanese, Korean and Chinese words inside a sentence (migrations 068 to 070).
+
+Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md).
+
+## Earlier: 0.4.8
 
 - **Folio AI on any OpenAI-compatible model:** OpenRouter, Ollama, vLLM, LM Studio, the OpenAI API and more, next to Cursor, Claude and MiniMax. A base URL, an optional key and a list of models, personal, per space or per instance; instance administrators may use local addresses, a space connection stays inside its space ([Folio AI Models and Hardened Mode](Folio-AI-Models-and-Hardened-Mode)).
 - **Hardened mode and approval before deleting:** models without their own safety harness (MiniMax, OpenAI-compatible) get data wrapping, injection flagging, a loop guard and secret masking, and Agent mode asks before a delete tool runs. MiniMax is now on by default.

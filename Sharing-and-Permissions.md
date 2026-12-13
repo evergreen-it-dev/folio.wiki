@@ -62,7 +62,7 @@ A token or OAuth grant never has more rights than its owner, and `read` tokens c
 
 ## Review of agent edits
 
-Per space: space menu, **AI agents**, **Edit at once** (the default) or **Send edits for review**. Only a space admin can change it. In review mode, writes from an API token (`update_page`, `create_page`, `PUT /api/pages/:id`) become proposals that an editor or admin accepts in the **On review** list, with line-by-line differences. If the page changed after the proposal, the differences against the current text are shown before it can be accepted. People editing in the browser do not go through the queue, and `git push` is not intercepted ([Connect AI Agents](Connect-AI-Agents)).
+Per space: space menu, **AI agents**, **Edit at once** (the default) or **Send edits for review**. Only a space admin can change it. In review mode, writes from an API token (`update_page`, `create_page`, `PUT /api/pages/:id`) become proposals that an editor or admin accepts in the **On review** list, with line-by-line differences. If the page changed after the proposal, the differences against the current text are shown before it can be accepted. Other REST writes by a token to such a space are refused (403), apart from comments and a few harmless exceptions listed in [Connect AI Agents](Connect-AI-Agents). Only a space admin sets the mode, from a browser session. People editing in the browser do not go through the queue, and `git push` is not intercepted ([Connect AI Agents](Connect-AI-Agents)).
 
 ## The public demo
 

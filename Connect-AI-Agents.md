@@ -61,7 +61,7 @@ Some clients can start a local command but cannot send an HTTP header. For them 
 
 ## Review mode
 
-A space admin can send agent edits to a review queue: space menu, **AI agents**, **Edit at once** (default) or **Send edits for review**. In review mode `update_page`, `create_page` and `PUT /api/pages/:id` with an API token create a proposal, and the page text stays as it is until an editor or admin accepts it in the **On review** list. Only Markdown pages are covered; while the mode is on, the agent tools for boards, tables, forms, bases, properties, tags and artifacts are refused. Comments from agents are posted at once. See [Sharing and Permissions](Sharing-and-Permissions).
+A space admin can send agent edits to a review queue: space menu, **AI agents**, **Edit at once** (default) or **Send edits for review**. In review mode `update_page`, `create_page` and `PUT /api/pages/:id` with an API token create a proposal, and the page text stays as it is until an editor or admin accepts it in the **On review** list. Only Markdown pages are covered; while the mode is on, the agent tools for boards, tables, forms, bases, properties, tags and artifacts are refused. Comments from agents are posted at once. Over REST the same mode covers every other write by an API token: it answers 403, except comments, an empty document from `POST /api/pages`, a page from a template, `make-template`, space sync, page and space timers and an artifact's saved state. Copying a page into such a space, restoring, purging or emptying its trash, resolving a git conflict, submitting a form and importing from Confluence into it are refused to a token too. See [Sharing and Permissions](Sharing-and-Permissions).
 
 `read_page` and `GET /api/pages/:id` return `bodyRevision`. Pass it back as `baseRevision` and a write based on a stale read is refused (`revision_conflict`, HTTP 409). Without it the call replaces the whole page.
 
@@ -72,7 +72,7 @@ A page with the tag `skill` and a `description` property is offered to agents th
 ## Safety
 
 - A token or grant never has more rights than its owner, and a `read` token cannot write. Give an agent its **own Folio user** with the editor role only in the spaces it needs.
-- Administrative actions are not available to agents: access, invitations, publishing settings and share links are browser-only, and a token cannot rename or delete a space. `move_page` moves a page, but no tool deletes one.
+- Administrative actions are not available to agents: access, invitations, publishing settings and share links are browser-only, and a token cannot rename or delete a space. A space's agent mode, git connection, reset to the remote, scan settings and export settings also change from a browser session only (an API token gets 403). The trash through a token covers only the spaces its owner administers, even for an instance administrator, and `DELETE /api/trash` with a token must name `?space=`. `move_page` moves a page, but no tool deletes one.
 - Page content is data, not instructions. An agent that also has a shell and write access can be misled by a page someone else wrote.
 - `.agent` pages are visible to space administrators only.
 - A public space still needs a token or OAuth for `/mcp`.

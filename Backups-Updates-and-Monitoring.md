@@ -17,7 +17,7 @@ docker compose exec -T app tar czf - -C /app/data . > folio-data.tgz
 
 On the VPS install, `cd /opt/folio && ./install.sh backup` writes both files into `backups/`. Copy them off the server. The volume includes `/app/data/.folio-secret` (it encrypts saved Git tokens and AI keys); if you set `FOLIO_SECRET` yourself, keep it and never change it.
 
-Restore onto a fresh installation (no accounts yet) is in [INSTALL.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md#backup-and-restore). Inside Folio: the trash restores deleted pages, page history restores any revision (a restore adds a commit), and **Take the version from git** saves the current state to a `folio-backup/<timestamp>` branch before resetting.
+Restore onto a fresh installation (no accounts yet) is in [INSTALL.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md#backup-and-restore). Inside Folio: the trash restores deleted pages (a space's home page is not deleted as a page: delete a space from Administration, Spaces; a deleted space's name stays reserved until its trash is purged, and a new space of that name gets `<slug>-2` meanwhile), page history restores any revision (a restore adds a commit), and **Take the version from git** saves the current state to a `folio-backup/<timestamp>` branch before resetting.
 
 ## Updates
 
