@@ -49,6 +49,8 @@ Optional: [Sign in with Google](https://github.com/evergreen-it-dev/folio/blob/m
 Press `+` in the tree or use `/` in a page.
 
 - **Page:** Reading, Live edit or Source (plain Markdown). `[[` links a page, `@` mentions a person.
+- **Default mode for new pages** (in `main`, coming in 0.4.11): a page made with `+`, from a template or from quick search's "Create a page" opens in Reading unless you change it. Set `FOLIO_NEW_PAGE_MODE=live` or `source` in `.env` for the whole instance; a space administrator can override it in the space menu, **Default mode for new pages…** (Instance default, Reading, Live edit or Source). In Live edit and Source the new page opens with its title selected, so typing replaces it. Onboarding pages, duplicates, copies, imports and pages made by agents are not affected.
+- **Journal:** a space can keep one page per day, opened from **Today** in the sidebar ([Journal](Journal)).
 - **Board:** a whiteboard, drawn together ([Boards](Boards)).
 - **Table:** typed columns and views, with an optional form ([Data Tables and Forms](Data-Tables-and-Forms)).
 - **Comments:** select text and press **Comment** to start a thread. An @mention or a reply shows in the bell (there is no email). Every line with the word TODO is collected in the **TODO** section of the right panel.

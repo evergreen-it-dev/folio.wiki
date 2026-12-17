@@ -4,6 +4,13 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
+## In main, coming in 0.4.11
+
+- **Journal (daily notes):** a space administrator turns it on in the space menu, **Journal…**. The sidebar then shows **Today**, which opens or creates today's page (`<folder>/YYYY-MM-DD.md`, optionally from a template), and a month calendar of the days that have a page. Agents use the new MCP tool `journal_day`, which makes 53 tools ([Journal](Journal), [Connect AI Agents](Connect-AI-Agents)). Requested in [#67](https://github.com/evergreen-it-dev/folio/issues/67).
+- **Default mode for new pages:** a page made by hand can open in Reading, Live edit or Source. Set the instance default with `FOLIO_NEW_PAGE_MODE` (`reading`, `live` or `source`; `reading` when unset); a space administrator can override it in the space menu, **Default mode for new pages…**. In Live edit and Source the new page opens with its title selected ([Getting Started](Getting-Started)). Based on [#55](https://github.com/evergreen-it-dev/folio/pull/55) by Marek ([@marekhanzlik](https://github.com/marekhanzlik)).
+
+Both are in `main` now; the Docker image gets them with release 0.4.11.
+
 ## What's new in 0.4.10
 
 - **Replace access token (git):** in the space menu, space administrators set a new https token for a space that already has a repository, so an expired token can be rotated and a space restored as `<slug>-restored` can sync with a private remote again. Folio checks with a dry-run push, which writes nothing, that the token can push before it saves it; browser session only ([Docs as Code](Docs-as-Code)). Contributed by Damien Degois ([@babs](https://github.com/babs), [#64](https://github.com/evergreen-it-dev/folio/pull/64)).
@@ -76,7 +83,7 @@ Not a fit if you need LDAP, a hosted cloud service, or serverless hosting. Folio
 - [Docs as Code](Docs-as-Code): a repository's `docs/` folder as a wiki.
 
 **Use**
-- [Boards](Boards), [Data Tables and Forms](Data-Tables-and-Forms)
+- [Boards](Boards), [Data Tables and Forms](Data-Tables-and-Forms), [Journal](Journal)
 - [Artifacts](Artifacts): publish Claude artifacts and Cursor canvases as interactive pages.
 - [Properties, Tags, Search and Bases](Properties-Tags-Search-and-Bases), [Graph](Graph)
 - [Publish a Public Website](Publish-a-Public-Website)
