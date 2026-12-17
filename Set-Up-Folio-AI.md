@@ -20,7 +20,7 @@ Shared keys are encrypted with `FOLIO_SECRET`, never shown again after saving, a
 | **Ask** | Reads only: find, summarize, compare, explain across pages you can open | Write tools are removed on the server, not just hidden |
 | **Agent** | Reads and writes: drafts pages, edits tables, draws boards, restructures sections | Inside your rights, never beyond them |
 
-Runs live on the server: close the browser and the work continues; come back and read on. Deadlines per run default to 5 minutes (Ask), 30 minutes (Agent) and 10 minutes without activity (`CURSOR_AGENT_TIMEOUT_MS`, `CURSOR_AGENT_TIMEOUT_MS_AGENT`, `CURSOR_AGENT_IDLE_TIMEOUT_MS`).
+Runs live on the server: close the browser and the work continues; come back and read on. A conversation has one active run at a time (0.4.11): a second message sent while one is running is refused as "already processing", and a run whose server died is released after about two minutes. Deadlines per run default to 5 minutes (Ask), 30 minutes (Agent) and 10 minutes without activity (`CURSOR_AGENT_TIMEOUT_MS`, `CURSOR_AGENT_TIMEOUT_MS_AGENT`, `CURSOR_AGENT_IDLE_TIMEOUT_MS`).
 
 ## 3. What it can build
 

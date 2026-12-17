@@ -1,6 +1,6 @@
 # Journal (Daily Notes)
 
-**A space can keep a daily journal: one page per day, opened from a Today row in the sidebar.** The journal is off by default and is set up per space. It is in `main` and arrives in the next release (0.4.11).
+**A space can keep a daily journal: one page per day, opened from a Today row in the sidebar.** The journal is off by default and is set up per space. It arrived in release 0.4.11.
 
 ## Turn it on
 

@@ -45,7 +45,7 @@ Ready-made config files, rules and a Claude Code plugin are in the repository's 
 | Whiteboards (write) | `create_board`, `update_board`, `board_ops`, `convert_canvas_to_board` |
 | Data tables | read: `folio_table_list`, `folio_table_schema`, `folio_table_query`; write: insert, update, delete, add/update/delete column, save/delete view, create |
 | Forms (write) | `create_form`, `update_form` |
-| Journal (write) | `journal_day` gets or creates a day page of the space's [journal](Journal); in `main`, coming in 0.4.11 |
+| Journal (write) | `journal_day` gets or creates a day page of the space's [journal](Journal) (0.4.11) |
 | Templates | read: `list_templates`; write: `create_page_from_template`, `save_page_as_template`, `create_template` |
 | Comments | read: `list_comments`; write: `add_comment`, `reply_comment` (threads on page text, board elements and table cells; not on public sites) |
 | Writing rules | `check_page_writing_rules` gives an agent the space's rules and a page before it writes |

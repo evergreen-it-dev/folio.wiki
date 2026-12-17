@@ -4,14 +4,16 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
-## In main, coming in 0.4.11
+## What's new in 0.4.11
 
 - **Journal (daily notes):** a space administrator turns it on in the space menu, **Journal…**. The sidebar then shows **Today**, which opens or creates today's page (`<folder>/YYYY-MM-DD.md`, optionally from a template), and a month calendar of the days that have a page. Agents use the new MCP tool `journal_day`, which makes 53 tools ([Journal](Journal), [Connect AI Agents](Connect-AI-Agents)). Requested in [#67](https://github.com/evergreen-it-dev/folio/issues/67).
 - **Default mode for new pages:** a page made by hand can open in Reading, Live edit or Source. Set the instance default with `FOLIO_NEW_PAGE_MODE` (`reading`, `live` or `source`; `reading` when unset); a space administrator can override it in the space menu, **Default mode for new pages…**. In Live edit and Source the new page opens with its title selected ([Getting Started](Getting-Started)). Based on [#55](https://github.com/evergreen-it-dev/folio/pull/55) by Marek ([@marekhanzlik](https://github.com/marekhanzlik)).
+- **One active assistant run per conversation:** two messages sent into one Folio AI conversation at the same moment no longer start two runs; the second is refused as "already processing". A message and its run are saved together, and a run whose server died is released after about two minutes ([Set Up Folio AI](Set-Up-Folio-AI)).
+- **Upgrading:** back up first; three new migrations (071 to 073) run on start. A new page keeps opening in Reading unless you set the mode.
 
-Both are in `main` now; the Docker image gets them with release 0.4.11.
+Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md).
 
-## What's new in 0.4.10
+## Earlier: 0.4.10
 
 - **Replace access token (git):** in the space menu, space administrators set a new https token for a space that already has a repository, so an expired token can be rotated and a space restored as `<slug>-restored` can sync with a private remote again. Folio checks with a dry-run push, which writes nothing, that the token can push before it saves it; browser session only ([Docs as Code](Docs-as-Code)). Contributed by Damien Degois ([@babs](https://github.com/babs), [#64](https://github.com/evergreen-it-dev/folio/pull/64)).
 - **Safer git authentication:** a remote that redirects to another host no longer receives the token, Git's own credential helpers no longer see Folio's tokens, and a repository URL with a username or password is no longer shown to the space's members or written into errors.

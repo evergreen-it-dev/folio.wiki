@@ -39,7 +39,7 @@ Published-image installs: `docker compose pull && docker compose up -d`, or `./i
 
   Thanks to @babs ([#25](https://github.com/evergreen-it-dev/folio/pull/25), fixes [#24](https://github.com/evergreen-it-dev/folio/issues/24)).
 - **New in 0.4.6: `FOLIO_PWA`.** It is on by default; `FOLIO_PWA=off` switches off the installable app and offline reader. Before rolling back to an older version, set it first and wait a day ([Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)).
-- **In `main`, coming in 0.4.11: `FOLIO_NEW_PAGE_MODE`.** `reading` (default), `live` or `source`: the mode a page made by hand opens in. Space administrators can override it per space ([Getting Started](Getting-Started)).
+- **`FOLIO_NEW_PAGE_MODE` (0.4.11).** `reading` (default), `live` or `source`: the mode a page made by hand opens in. Space administrators can override it per space ([Getting Started](Getting-Started)).
 - New settings are optional; an unset one keeps its default or leaves its feature off. Read the [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md) for the version you jump to (0.4.0 adds migrations 045 to 048; 0.4.4 adds 061 to 063, 0.4.5 adds 064).
 
 ## Monitoring
