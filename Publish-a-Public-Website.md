@@ -25,6 +25,8 @@ The proxy must keep the original `Host` header and pass WebSocket connections on
 
 The page tree, breadcrumbs, search inside the space, documents, data tables (live, read-only), boards as pictures, forms (view only), interactive [artifacts](Artifacts) (a visitor's own state stays in their browser), PDF and Office files, and a layout for phones. **Downloads** as Markdown, PDF or DOCX, and **Ask Folio AI**, are switched on per space. Ask runs in Ask mode only, from the public pages of that one space, on Cursor when it resolves, otherwise a shared Claude key (space, instance or environment); a personal key is never used. Whoever owns the key pays. Questions are rate limited per address and per site.
 
+Every page has the outline panel of the app (0.4.10): the table of contents indented by heading level, plus the Notes and TODO sections of the page. A link to another page in the text carries the page's public address, so a copied link opens that page.
+
 **For AI agents:** each site serves `llms.txt`, `llms-full.txt` (all listed pages in one file, cut at 200 pages or 2 MB) and a Markdown copy of every page at its address plus `.md`. It is on by default, and off while search engines are not allowed to index the site; switch it off in **Site & PDF settings**.
 
 **Never published:** pages with their own access restrictions and everything below them, the `.agent` folder and templates.

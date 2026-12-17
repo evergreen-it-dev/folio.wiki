@@ -11,6 +11,10 @@
 
 Several spaces can share one repository with different root paths.
 
+## Replace an expired token
+
+When the token expires, a space administrator opens the space menu, chooses **Replace access token** and pastes a new https token (0.4.10). Folio checks with a dry-run push, which writes nothing, that the token can push to the repository, and saves it only if that works; otherwise it answers with the error and the current token stays. An empty token removes it. This also lets a space restored as `<slug>-restored` sync with a private remote again. It works from a browser session only (an API token is refused) and for https repositories. Put the token in the token field: an address with a username or password in it (`https://user:token@host/x.git`) is refused, and one already stored is shown without the credentials. Tokens are sent only to the host of the repository's own address; a remote that redirects elsewhere does not get them, and Git's own credential helpers never see them.
+
 ## What is preserved
 
 - **Everything outside the folder.** Source code and other files are not pages and are never touched.

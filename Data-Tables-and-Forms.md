@@ -25,7 +25,7 @@ A form and its table are linked one to one: a field is a column.
 
 1. Create a form from a table (or let an agent create both at once).
 2. Add fields: label, help text, required, type (any column type), options for select and status.
-3. Open **sharing** for the form. Making it **public** needs both the public flag and a valid share link; then people answer **without an account**. Anonymous answers are rate limited.
+3. Open **sharing** for the form. Making it **public** needs both the public flag and a valid share link; then people answer **without an account**. The share dialog has an **Accept answers without signing in** switch for the flag (0.4.10), and creating the first link on a closed form turns it on. A guest who opens a form that cannot take anonymous answers sees a notice and a disabled Submit button before filling anything in. Anonymous answers are rate limited.
 4. Read the answers in the table. The submission time and submitter columns are filled by Folio.
 
 Removing a field from a form removes it from the form only; its column and the collected answers stay.

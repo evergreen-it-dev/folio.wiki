@@ -4,7 +4,18 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
-## What's new in 0.4.9
+## What's new in 0.4.10
+
+- **Replace access token (git):** in the space menu, space administrators set a new https token for a space that already has a repository, so an expired token can be rotated and a space restored as `<slug>-restored` can sync with a private remote again. Folio checks with a dry-run push, which writes nothing, that the token can push before it saves it; browser session only ([Docs as Code](Docs-as-Code)). Contributed by Damien Degois ([@babs](https://github.com/babs), [#64](https://github.com/evergreen-it-dev/folio/pull/64)).
+- **Safer git authentication:** a remote that redirects to another host no longer receives the token, Git's own credential helpers no longer see Folio's tokens, and a repository URL with a username or password is no longer shown to the space's members or written into errors.
+- **Shared and public pages:** the outline panel (table of contents by heading level, Notes and TODO) is there too ([Sharing and Permissions](Sharing-and-Permissions), [Publish a Public Website](Publish-a-Public-Website)). A form's share dialog has an **Accept answers without signing in** switch ([Data Tables and Forms](Data-Tables-and-Forms)).
+- **Teams:** a compact link card for share and public links, with the page's preview image ([Slack and Teams Link Previews](Slack-and-Teams-Link-Previews)).
+- **Editor and server fixes:** page titles typed in place stay as typed ([#56](https://github.com/evergreen-it-dev/folio/pull/56), Marek, [@marekhanzlik](https://github.com/marekhanzlik)), the outline, sidebar drawer and AI settings work on a narrow screen ([#53](https://github.com/evergreen-it-dev/folio/pull/53), Yuriy Stryzhak, [@yuriy-stryzhak](https://github.com/yuriy-stryzhak)), IME and Markdown-marker fixes, a lost database connection no longer stops the server, reading a form no longer writes to it, and a restored space keeps its agent mode ([#58](https://github.com/evergreen-it-dev/folio/pull/58), [#59](https://github.com/evergreen-it-dev/folio/pull/59), [#60](https://github.com/evergreen-it-dev/folio/pull/60), [#61](https://github.com/evergreen-it-dev/folio/pull/61), [#62](https://github.com/evergreen-it-dev/folio/pull/62), all from [@babs](https://github.com/babs)).
+- **Upgrading:** no new migrations. A repository that moved to another address on the same host fails with git's redirect error until its URL is updated in the space.
+
+Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md).
+
+## Earlier: 0.4.9
 
 - **Security release:** fixes authorization gaps reported privately by Damien Degois ([@babs](https://github.com/babs)). Details: [GHSA-q7mj-rv5j-pw2m](https://github.com/evergreen-it-dev/folio/security/advisories/GHSA-q7mj-rv5j-pw2m).
 - **API tokens and review mode:** in a space set to **Send edits for review**, an API token's REST writes are refused (403), with a few exceptions; a space's agent mode, git connection, reset to the remote, scan settings and export settings change from a browser session only; the trash through a token covers only spaces its owner administers ([Connect AI Agents](Connect-AI-Agents), [Sharing and Permissions](Sharing-and-Permissions)).

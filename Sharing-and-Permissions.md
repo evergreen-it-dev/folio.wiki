@@ -52,9 +52,9 @@ Everyone sees their sessions in **Settings** and can sign out their other device
 
 ## Share links
 
-A link to a page for people without an account (a signed-in person who opens it is sent to the page in their own account, with their own rights): **view or edit**, one page or "with child pages" (pages with their own restrictions, and everything below them, are left out). Add `.md` to get plain Markdown, handy for external agents. Edits by guests reach Git with matching authorship. Restricting a page later also removes it from existing links. Links are created and revoked only in the browser, never with an API token.
+A link to a page for people without an account (a signed-in person who opens it is sent to the page in their own account, with their own rights): **view or edit**, one page or "with child pages" (pages with their own restrictions, and everything below them, are left out). Add `.md` to get plain Markdown, handy for external agents. Edits by guests reach Git with matching authorship. Restricting a page later also removes it from existing links. Links are created and revoked only in the browser, never with an API token. A page opened through a share link has the same outline panel as in the app (0.4.10): the table of contents, indented by heading level, and the Notes and TODO sections of the page.
 
-A form can also take answers without an account: it needs both the public flag and a valid share link ([Data Tables and Forms](Data-Tables-and-Forms)).
+A form can also take answers without an account: it needs both the public flag and a valid share link; the form's share dialog has an **Accept answers without signing in** switch for the flag ([Data Tables and Forms](Data-Tables-and-Forms)).
 
 ## Agents and tokens
 

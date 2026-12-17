@@ -6,6 +6,8 @@
 
 Icon and title, `Space / Parent / Page`, the first lines of text, section headings, tags, the last update and who made it. A data table shows its rows and columns, a form its number of fields. An **Open in Folio** button goes to the page. Cards are in English.
 
+In Teams (0.4.10), the card of a share link or a public-site link is compact: the page's preview image on top, then the title and a short snippet of the text. A page without a preview image gets a slightly longer snippet and up to four headings. A page that only members can open has no image.
+
 ## How people connect
 
 The first time someone shares a Folio link, Slack shows them (only them) a **Connect Folio** message; Teams shows a **Connect Folio** sign-in in the compose box. They sign in with Slack or in the Teams window, then to Folio, and approve **read** access on Folio's consent screen. After that their links unfurl by themselves. Share links and pages of a public site unfurl for everyone without connecting. People disconnect in **API tokens, Chat apps**; admins see every connection in **Administration, Chat integrations**.
