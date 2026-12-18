@@ -1,6 +1,6 @@
 # Connect AI Agents (MCP)
 
-**Folio is a remote MCP server with 53 tools at `/mcp`.** Any MCP client reads and writes your wiki with the rights of the person who connected, and nothing more. Writes land in Git under that person's name.
+**Folio is a remote MCP server with 57 tools at `/mcp`.** Any MCP client reads and writes your wiki with the rights of the person who connected, and nothing more. Writes land in Git under that person's name.
 
 ## Pick the sign-in
 
@@ -33,21 +33,22 @@ Keep tokens in environment variables, never in a repository.
 
 Ready-made config files, rules and a Claude Code plugin are in the repository's [integrations folder](https://github.com/evergreen-it-dev/folio/tree/main/integrations).
 
-## Tools (53)
+## Tools (57)
 
 | Group | Tools |
 |---|---|
+| Spaces (write) | `create_space` creates an empty space with starter templates and makes the caller its admin (0.4.11; off in demo mode; not offered to the built-in assistant) |
 | Reading | `list_spaces`, `list_tree`, `read_page`, `search_pages`, `resolve_folio_url`, `get_backlinks`, `page_history`, `page_at_sha` |
 | Page index | `get_page_metadata`, `list_unresolved_links`, `list_orphans`, `get_graph` |
 | Tags, properties, bases | `list_tags`, `list_properties`, `query_base`; write: `rename_tag`, `set_page_properties`, `save_base` |
-| Pages (write) | `create_page`, `update_page`, `move_page` (a page with its subpages to another folder) |
+| Pages (write) | `create_page`, `update_page`, `move_page` (a page with its subpages to another folder); 0.4.11: `rename_page` (title or slug, incoming links rewritten) and `delete_page` (to the trash; subpages need `includeChildren`; refused in review mode; the built-in assistant asks you first) |
 | Artifacts (write) | `publish_artifact` creates an interactive page or replaces one by `id`; read one with `read_page` ([Artifacts](Artifacts)) |
 | Whiteboards (write) | `create_board`, `update_board`, `board_ops`, `convert_canvas_to_board` |
 | Data tables | read: `folio_table_list`, `folio_table_schema`, `folio_table_query`; write: insert, update, delete, add/update/delete column, save/delete view, create |
 | Forms (write) | `create_form`, `update_form` |
 | Journal (write) | `journal_day` gets or creates a day page of the space's [journal](Journal) (0.4.11) |
 | Templates | read: `list_templates`; write: `create_page_from_template`, `save_page_as_template`, `create_template` |
-| Comments | read: `list_comments`; write: `add_comment`, `reply_comment` (threads on page text, board elements and table cells; not on public sites) |
+| Comments | read: `list_comments`; write: `add_comment`, `reply_comment`, `resolve_comment` (resolve or reopen a thread, 0.4.11) (threads on page text, board elements and table cells; not on public sites) |
 | Writing rules | `check_page_writing_rules` gives an agent the space's rules and a page before it writes |
 | Team skills (read) | `list_skills`, `get_skill` ([Team Skills](Team-Skills)) |
 | ChatGPT deep research | `search`, `fetch` |
