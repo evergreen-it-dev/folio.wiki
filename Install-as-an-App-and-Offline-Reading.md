@@ -60,6 +60,8 @@ Without step 1, browsers keep the old worker, because a version without `/sw.js`
 - Support for installing depends on the browser.
 - The complete list: [LIMITATIONS.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/LIMITATIONS.md) and the offline section of [FEATURES.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/FEATURES.md).
 
+**Paused pages (0.4.12).** A page paused after a `404` or `410` during offline sync stays listed in the sync panel with **Retry** and **Discard**. Discard asks for confirmation; local edits are dropped only by that action.
+
 ## See also
 
 [FAQ and Troubleshooting](FAQ-and-Troubleshooting) · [Getting Started](Getting-Started) · [Backups, Updates and Monitoring](Backups-Updates-and-Monitoring) · [Pull request #27](https://github.com/evergreen-it-dev/folio/pull/27)

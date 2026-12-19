@@ -33,7 +33,7 @@ Any page can be narrower than its space: open to all members, to you only, or to
 ## Getting people in
 
 1. **Invitation link** with a preset space and role, an expiry date and a use limit; optionally pinned to an email.
-2. **Access requests:** someone who opens a space they cannot see asks for access; admins are notified and pick the role.
+2. **Access requests:** someone who opens a space they cannot see asks for access; admins are notified and pick the role. Since 0.4.12 a person with no role in a space or on a page gets "not found" (`404`), the same as for an id that does not exist, so a hidden space or page is not revealed; the request is accepted without confirming the target exists (limited to 10 requests per user in 15 minutes). `403` stays for a role that is too low for the action.
 3. **Sign in with Google**, limited to the email domains you list; a new person gets an account and no access until someone grants it ([setup](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md#sign-in-with-google)).
 4. **Single sign-on** (below).
 5. **Deactivate** an account without deleting what the person wrote. Its sessions, personal API tokens and connected apps stop working at once.
