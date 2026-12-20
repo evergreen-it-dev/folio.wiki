@@ -4,17 +4,18 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
-## What's new in 0.4.12
+## What's new in 0.4.13
 
-- **Personal settings under Account:** the user menu opens with an **Account** section holding **Personal settings…**, API tokens, Git access and the AI settings. Import from Confluence is separated from it for members who do not see Administration. A one-time hint next to the menu button tells everyone where their settings went. By Damien Degois ([@babs](https://github.com/babs), [#77](https://github.com/evergreen-it-dev/folio/pull/77)).
-- **Spaces and pages are not revealed:** a caller with no role in a space or on a page now gets `404` from the REST API and `/collab`, the same answer as for an unknown id, instead of `403`; `403` stays for a caller whose role is too low for the action. This includes instance administrators without a role in the space. `POST /api/access-requests` answers `202` without details, `POST /api/access/bulk` takes at most 100 changes, and `POST /api/pages` accepts a client id only as a recent ULID ([Sharing and Permissions](Sharing-and-Permissions)). By Damien Degois ([#78](https://github.com/evergreen-it-dev/folio/pull/78), following [#57](https://github.com/evergreen-it-dev/folio/issues/57)).
-- **Ordered saves of pages and data tables:** a save cut by a database failure keeps its latest text on the next open. The file of a data table is written atomically and a failed table save is retried. Two saves of one page no longer run at once, and when the database is down as a page closes, its last text is kept and saved as soon as the database is back. Database queries time out after 60 seconds (`DB_STATEMENT_TIMEOUT_MS`, `0` turns it off) ([Backups, Updates and Monitoring](Backups-Updates-and-Monitoring)). By Damien Degois ([#79](https://github.com/evergreen-it-dev/folio/pull/79), stage 1 item 1 of [#39](https://github.com/evergreen-it-dev/folio/issues/39)).
-- **Safer sync:** a sync whose merge could not be applied to a page that stays open no longer lets that page write its old text over the merge; the local text is kept in a backup and the next save or sync applies the merge. This holds for pages, data tables and whiteboards.
-- **Offline sync panel:** a page paused after a `404` or `410` stays listed with **Retry** and **Discard** (Discard asks for confirmation); local edits are dropped only by that action ([Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)).
-- **Security:** submitting a form now requires access to the form's page, not only to its space. Before, a space member could submit to a form on a page restricted from them, or under `.agent/`.
-- **Upgrading:** back up first; two new migrations (074 and 075) run on start. Integrators: a request to `POST /api/import/confluence` without `targetSpaceMode` (`existing` or `new`) still works in this release but is deprecated; send it.
+- **External OIDC tokens on `/mcp` (opt-in):** set `FOLIO_MCP_JWT_ISSUER` and `FOLIO_MCP_JWT_AUDIENCE` and `/mcp` also accepts RFC 9068 JWT access tokens from an external identity provider, for deployments behind an external OAuth 2.1 proxy. Tokens are verified against the issuer's JWKS, work on `/mcp` only (never `/api/*`), map to existing users, and a `read` scope cannot write ([Connect AI Agents](Connect-AI-Agents)). By Damien Degois ([@babs](https://github.com/babs), [#81](https://github.com/evergreen-it-dev/folio/pull/81), closes [#80](https://github.com/evergreen-it-dev/folio/issues/80)).
+- **Upgrading:** off by default and no migrations; nothing changes unless you set the `FOLIO_MCP_JWT_*` variables.
 
-Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md). Release: [v0.4.12](https://github.com/evergreen-it-dev/folio/releases/tag/v0.4.12), announcement: [discussion #82](https://github.com/evergreen-it-dev/folio/discussions/82).
+Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md). Release: [v0.4.13](https://github.com/evergreen-it-dev/folio/releases/tag/v0.4.13).
+
+## Earlier: 0.4.12
+
+- Personal settings moved under **Account** in the user menu; people with no role in a space or on a page get `404` instead of `403` ([Sharing and Permissions](Sharing-and-Permissions)); ordered saves of pages and data tables with a 60-second database query timeout; safer sync; form submit requires access to the form's page. Two migrations (074 and 075).
+
+Release: [v0.4.12](https://github.com/evergreen-it-dev/folio/releases/tag/v0.4.12).
 
 ## Earlier: 0.4.11
 
@@ -127,6 +128,7 @@ Not a fit if you need LDAP, a hosted cloud service, or serverless hosting. Folio
 | Templates (CC0) | [Meeting notes, runbook, onboarding checklist and more](https://foliowiki.online/templates/?utm_source=github&utm_medium=wiki) |
 | Repository | [evergreen-it-dev/folio](https://github.com/evergreen-it-dev/folio) |
 | Discussions | [Ask or suggest](https://github.com/evergreen-it-dev/folio/discussions) |
+| Telegram | [t.me/foliowiki](https://t.me/foliowiki): the group for quick questions |
 
 ## See also
 

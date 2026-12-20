@@ -11,6 +11,8 @@
 
 OAuth needs a Folio reachable over HTTPS from the internet. Disconnect under **API tokens, Connected apps**. Set `PUBLIC_URL` correctly: the OAuth metadata is built from it.
 
+**External identity provider (0.4.13, opt-in).** Behind an external OAuth 2.1 proxy, set `FOLIO_MCP_JWT_ISSUER` and `FOLIO_MCP_JWT_AUDIENCE` and `/mcp` also accepts RFC 9068 JWT access tokens from that provider (never on `/api/*`). Optional: `FOLIO_MCP_JWT_JWKS_URI`, `FOLIO_MCP_JWT_ALLOWED_CLIENTS`, `FOLIO_MCP_JWT_SUBJECT_CLAIM`, `FOLIO_MCP_JWT_EMAIL_MATCH` with `FOLIO_MCP_JWT_ALLOWED_DOMAINS`. Details: [docs/MCP.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/MCP.md) and [docs/INSTALL.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md).
+
 ```bash
 claude mcp add folio --transport http https://wiki.example.com/mcp \
   --header "Authorization: Bearer folio_pat_..."

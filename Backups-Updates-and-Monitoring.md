@@ -41,7 +41,8 @@ Published-image installs: `docker compose pull && docker compose up -d`, or `./i
 - **New in 0.4.6: `FOLIO_PWA`.** It is on by default; `FOLIO_PWA=off` switches off the installable app and offline reader. Before rolling back to an older version, set it first and wait a day ([Install as an App and Offline Reading](Install-as-an-App-and-Offline-Reading)).
 - **`FOLIO_NEW_PAGE_MODE` (0.4.11).** `reading` (default), `live` or `source`: the mode a page made by hand opens in. Space administrators can override it per space ([Getting Started](Getting-Started)).
 - **`DB_STATEMENT_TIMEOUT_MS` (0.4.12).** Database queries time out after 60 seconds by default; `0` turns the limit off. Migrations are exempt. A stuck query then no longer leaves a page that cannot be opened or a sync that never ends.
-- New settings are optional; an unset one keeps its default or leaves its feature off. Read the [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md) for the version you jump to (0.4.0 adds migrations 045 to 048; 0.4.4 adds 061 to 063, 0.4.5 adds 064, 0.4.11 adds 071 to 073, 0.4.12 adds 074 and 075).
+- **`FOLIO_MCP_JWT_*` (0.4.13).** Off unless `FOLIO_MCP_JWT_ISSUER` and `FOLIO_MCP_JWT_AUDIENCE` are set; then `/mcp` accepts JWT access tokens from an external identity provider ([Connect AI Agents](Connect-AI-Agents), [docs/INSTALL.md](https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md)).
+- New settings are optional; an unset one keeps its default or leaves its feature off. Read the [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md) for the version you jump to (0.4.0 adds migrations 045 to 048; 0.4.4 adds 061 to 063, 0.4.5 adds 064, 0.4.11 adds 071 to 073, 0.4.12 adds 074 and 075; 0.4.13 adds none).
 
 ## Monitoring
 
