@@ -10,6 +10,8 @@ A table is a `*.table.md` file: the column types and saved views sit in the fron
 
 **Views** are tabs. Each has its own columns, order and widths, sorting by several columns, pinned columns and a filter tree with `and` / `or`. Filters understand "me", "today", "this week" and "last N days".
 
+**Kanban layout (0.4.14).** A view can be switched from the grid to a Kanban board grouped by a status or single-select column: one board column per option, plus one for empty values and one for values no longer in the list. Drag a card to another column to set its cell, use the card's action menu as a keyboard alternative, or add a card in a column with the quick-add; every change has Undo. Each view keeps its own layout, stored in the table's front matter (`layout: kanban`, `groupBy`). Contributed by Damien Degois ([@babs](https://github.com/babs), [#85](https://github.com/evergreen-it-dev/folio/pull/85)).
+
 ### Create and fill
 
 1. `+` in the tree, **Data table**. Add columns and set their types.
@@ -36,7 +38,7 @@ While you edit a form's definition, a draft is kept in your browser; after a rel
 
 ## Agents build them
 
-Folio AI in Agent mode, or any [MCP client](Connect-AI-Agents) with a `write` token, can create tables, insert and update rows, add, change and delete columns, save and delete views, and create or update forms with their paired table. Ask the agent to read the table schema first.
+Folio AI in Agent mode, or any [MCP client](Connect-AI-Agents) with a `write` token, can create tables, insert and update rows, add, change and delete columns, save and delete views (`folio_table_save_view` takes `layout`, `table` or `kanban`, and `groupBy`), and create or update forms with their paired table. Ask the agent to read the table schema first.
 
 ## Comments
 

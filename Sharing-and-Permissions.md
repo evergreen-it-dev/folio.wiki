@@ -30,6 +30,8 @@ Any page can be narrower than its space: open to all members, to you only, or to
 
 **Requesting access to a restricted page (0.4.7).** A member who is shut out of a page restricted to named people can request access to that page. The request goes to the owner of the restriction (to the space admins only when no owner is active), who grants **viewer** or **editor** from the notification bell. A Folio admin can give themselves access from the share banner or the "no access" screen: it creates a recorded grant (and a viewer membership if they have no role), shown as `access.self_grant` in the space access log. A share link to such a page no longer offers an admin "Add me to the space", because a space role does not open it; the banner says only its owner can let them in.
 
+**Space export (0.4.14).** The ZIP export of a space is for space administrators. An instance administrator without a role in the space must first give themselves access, which is audited. The archive leaves out pages the exporter cannot read, with the attachments only those pages use, and each export is logged as `space.export`.
+
 ## Getting people in
 
 1. **Invitation link** with a preset space and role, an expiry date and a use limit; optionally pinned to an email.

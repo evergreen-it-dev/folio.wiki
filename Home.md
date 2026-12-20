@@ -4,7 +4,18 @@
 
 This wiki is the practical guide for teams adopting it. For the full reference see the [docs in the repository](https://github.com/evergreen-it-dev/folio/tree/main/docs); for the product overview see [foliowiki.online](https://foliowiki.online/?utm_source=github&utm_medium=wiki).
 
-## What's new in 0.4.13
+## What's new in 0.4.14
+
+Security release; two migrations (076 and 077) run on start.
+
+- **Kanban layout for table views:** a view of a data table can be switched from the grid to a Kanban board grouped by a status or single-select column ([Data Tables and Forms](Data-Tables-and-Forms)). By Damien Degois ([@babs](https://github.com/babs), [#85](https://github.com/evergreen-it-dev/folio/pull/85)).
+- **Restricted pages stay off Git:** they live only on the Folio server and are never pushed to a space's git remote; only an instance administrator connects a space to git ([Docs as Code](Docs-as-Code)).
+- **Space ZIP export is for space administrators**, leaves out pages the exporter cannot read, and is audited ([Sharing and Permissions](Sharing-and-Permissions)).
+- Page restrictions now survive a page leaving the index, and git conflict resolution respects page access. Fixes for GHSA-hpw7-245x-2g7p and GHSA-f4q8-h67h-x5r2, reported by Damien Degois.
+
+Full list: [changelog](https://github.com/evergreen-it-dev/folio/blob/main/CHANGELOG.md). Release: [v0.4.14](https://github.com/evergreen-it-dev/folio/releases/tag/v0.4.14).
+
+## Earlier: 0.4.13
 
 - **External OIDC tokens on `/mcp` (opt-in):** set `FOLIO_MCP_JWT_ISSUER` and `FOLIO_MCP_JWT_AUDIENCE` and `/mcp` also accepts RFC 9068 JWT access tokens from an external identity provider, for deployments behind an external OAuth 2.1 proxy. Tokens are verified against the issuer's JWKS, work on `/mcp` only (never `/api/*`), map to existing users, and a `read` scope cannot write ([Connect AI Agents](Connect-AI-Agents)). By Damien Degois ([@babs](https://github.com/babs), [#81](https://github.com/evergreen-it-dev/folio/pull/81), closes [#80](https://github.com/evergreen-it-dev/folio/issues/80)).
 - **Upgrading:** off by default and no migrations; nothing changes unless you set the `FOLIO_MCP_JWT_*` variables.

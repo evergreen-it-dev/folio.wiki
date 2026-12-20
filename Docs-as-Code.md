@@ -29,6 +29,15 @@ A writer edits in Reading, Live edit or Source, alone or with colleagues, or ask
 
 Agents work the same pages over [MCP](Connect-AI-Agents) with the rights of the token's owner; the commit carries that person's name.
 
+## Restricted pages stay off Git (0.4.14)
+
+Restricted pages, everything below them, their sidecars and the attachments only they use live only on the Folio server and are never committed or pushed to the remote.
+
+- Only an instance administrator connects a space to git; the connect dialog shows how many restricted pages stay on the server.
+- A page that becomes restricted stops being pushed. Versions already on the remote stay there.
+- An attachment shared with an open page stays in git.
+- If the remote already has a file at the path of a restricted page, the remote file keeps the path and the restricted page is renamed with a `-restricted` suffix.
+
 ## Review before main
 
 A space follows exactly one branch and Folio pushes straight to it, without pull requests. For review, point the space at a `docs` branch and merge it as you merge anything else. A protected branch makes the push fail; the space shows git's message.
